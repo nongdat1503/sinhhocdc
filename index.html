@@ -1,0 +1,2776 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Trắc Nghiệm Sinh Học - 150 Câu Hỏi Có Giải Thích Chi Tiết</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .option-btn { transition: all 0.18s ease; }
+        .option-btn:hover:not(:disabled) { transform: translateY(-1px); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-emerald-700 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <div class="bg-white/20 p-2 rounded-xl">
+                    <svg class="w-6 h-6 text-emerald-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg sm:text-xl leading-tight">Trắc Nghiệm Sinh Học</h1>
+                    <p class="text-xs text-emerald-100">150 Câu Hỏi Trọn Bộ Kèm Giải Thích Chi Tiết</p>
+                </div>
+            </div>
+
+            <!-- Bộ chọn Đề & Chế độ -->
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Chuyển đổi Tab chính: Làm bài trắc nghiệm / Lý thuyết trọng tâm -->
+                <div class="bg-emerald-900/70 p-1 rounded-xl flex text-xs sm:text-sm border border-emerald-500/60">
+                    <button id="tabQuizBtn" class="px-3 py-1.5 rounded-lg font-semibold bg-amber-400 text-emerald-950 shadow-sm transition flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                        <span>Làm bài trắc nghiệm</span>
+                    </button>
+                    <button id="tabTheoryBtn" class="px-3 py-1.5 rounded-lg font-semibold text-emerald-100 hover:text-white transition flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        <span>Lý thuyết trọng tâm</span>
+                    </button>
+                </div>
+
+                <!-- Nhóm điều khiển dành riêng cho Tab Trắc nghiệm -->
+                <div id="quizHeaderControls" class="flex flex-wrap items-center gap-2">
+                    <select id="examSelect" class="bg-emerald-800 text-white text-sm rounded-xl px-3 py-2 border border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-300 cursor-pointer">
+                        <option value="all">Tất cả (150 câu)</option>
+                        <option value="1">Đề 1 (50 câu)</option>
+                        <option value="2">Đề 2 (50 câu)</option>
+                        <option value="3">Đề 3 (50 câu)</option>
+                    </select>
+
+                    <div class="bg-emerald-800 p-1 rounded-xl flex text-xs sm:text-sm border border-emerald-600">
+                        <button id="modePracticeBtn" class="px-3 py-1.5 rounded-lg font-medium bg-white text-emerald-800 shadow-sm transition">Luyện tập</button>
+                        <button id="modeExamBtn" class="px-3 py-1.5 rounded-lg font-medium text-emerald-100 hover:text-white transition">Thi thử</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container: TAB 1 - LÀM BÀI TRẮC NGHIỆM -->
+    <main id="quizView" class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Cột trái: Khu vực câu hỏi -->
+        <div class="lg:col-span-8 flex flex-col gap-4">
+            
+            <!-- Thanh công cụ tìm kiếm & lọc -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="relative flex-1 min-w-[200px]">
+                    <input type="text" id="searchInput" placeholder="Tìm kiếm nội dung câu hỏi..." class="w-full pl-9 pr-4 py-2 text-sm bg-slate-100 border border-transparent focus:border-emerald-500 focus:bg-white rounded-xl focus:outline-none transition">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <div class="flex items-center gap-2 text-xs sm:text-sm">
+                    <select id="filterSelect" class="bg-slate-100 text-slate-700 rounded-xl px-3 py-2 border border-slate-200 focus:outline-none focus:border-emerald-500">
+                        <option value="all">Tất cả câu</option>
+                        <option value="unanswered">Chưa làm</option>
+                        <option value="wrong">Làm sai</option>
+                        <option value="correct">Làm đúng</option>
+                    </select>
+                    <button id="resetBtn" class="px-3 py-2 bg-rose-50 text-rose-600 hover:bg-rose-100 font-medium rounded-xl transition flex items-center gap-1" title="Làm lại từ đầu">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        <span class="hidden sm:inline">Làm lại</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Banner kết quả thi thử (ẩn mặc định) -->
+            <div id="examResultBanner" class="hidden bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-5 rounded-2xl shadow-md">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full font-semibold">Kết quả bài thi</span>
+                        <h2 id="scoreText" class="text-2xl sm:text-3xl font-bold mt-2">Điểm số: 0.0 / 10</h2>
+                        <p id="scoreDetailText" class="text-emerald-100 text-sm mt-1">Đúng 0 / 50 câu (0%)</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="reviewWrongBtn" class="px-4 py-2 bg-white text-emerald-800 font-semibold rounded-xl text-sm shadow hover:bg-emerald-50 transition">Xem câu sai</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card hiển thị câu hỏi hiện tại -->
+            <div id="questionCard" class="bg-white p-5 sm:p-7 rounded-2xl shadow-sm border border-slate-200 flex-1 flex flex-col justify-between">
+                <div>
+                    <!-- Header câu hỏi -->
+                    <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <span id="qBadge" class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">Đề 1 - Câu 1</span>
+                            <span id="qStatusBadge" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full"></span>
+                        </div>
+                        <span id="qCounter" class="text-xs sm:text-sm text-slate-400 font-medium">1 / 150</span>
+                    </div>
+
+                    <!-- Nội dung câu hỏi -->
+                    <h3 id="questionText" class="text-base sm:text-lg font-semibold text-slate-900 mt-4 leading-relaxed">
+                        Đang tải câu hỏi...
+                    </h3>
+
+                    <!-- Khu vực minh họa SVG cho các câu có hình vẽ -->
+                    <div id="illustrationBox" class="hidden mt-4 p-4 bg-slate-50 border border-slate-200 rounded-xl flex flex-col items-center"></div>
+
+                    <!-- Danh sách 4 đáp án -->
+                    <div id="optionsContainer" class="mt-5 space-y-3">
+                        <!-- Render via JS -->
+                    </div>
+
+                    <!-- Khung giải thích chi tiết -->
+                    <div id="explanationBox" class="hidden mt-6 p-4 sm:p-5 rounded-xl bg-amber-50/80 border border-amber-200 text-slate-800">
+                        <div class="flex items-center gap-2 text-amber-800 font-bold text-sm mb-1.5">
+                            <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                            <span>Đáp án đúng & Giải thích chi tiết:</span>
+                        </div>
+                        <p id="explanationText" class="text-sm leading-relaxed text-slate-700"></p>
+                    </div>
+                </div>
+
+                <!-- Điều hướng Trước / Sau -->
+                <div class="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                    <button id="prevBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 font-medium text-sm flex items-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        Câu trước
+                    </button>
+
+                    <button id="toggleExplainBtn" class="px-3.5 py-2 rounded-xl bg-amber-100 text-amber-800 hover:bg-amber-200 font-medium text-xs sm:text-sm transition">
+                        Xem giải thích
+                    </button>
+
+                    <button id="nextBtn" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 font-medium text-sm flex items-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none transition shadow-sm">
+                        Câu tiếp
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cột phải: Bảng điều hướng & Thống kê -->
+        <div class="lg:col-span-4 flex flex-col gap-4">
+            
+            <!-- Thống kê tiến độ -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-bold text-sm text-slate-800">Tiến độ làm bài</h4>
+                    <span id="progressText" class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">0 / 150 câu</span>
+                </div>
+                
+                <!-- Thanh progress -->
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden mb-3">
+                    <div id="progressBar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                    <div class="bg-emerald-50 text-emerald-700 p-2 rounded-xl border border-emerald-100">
+                        <div id="statCorrect" class="font-bold text-base">0</div>
+                        <div>Đúng</div>
+                    </div>
+                    <div class="bg-rose-50 text-rose-700 p-2 rounded-xl border border-rose-100">
+                        <div id="statWrong" class="font-bold text-base">0</div>
+                        <div>Sai</div>
+                    </div>
+                    <div class="bg-slate-50 text-slate-600 p-2 rounded-xl border border-slate-200">
+                        <div id="statLeft" class="font-bold text-base">150</div>
+                        <div>Chưa làm</div>
+                    </div>
+                </div>
+
+                <!-- Nút Nộp bài cho chế độ Thi thử -->
+                <button id="submitExamBtn" class="hidden w-full mt-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition text-sm">
+                    Nộp bài & Chấm điểm
+                </button>
+            </div>
+
+            <!-- Danh sách lưới câu hỏi -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex-1 flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-bold text-sm text-slate-800">Danh sách câu hỏi</h4>
+                    <div class="flex items-center gap-2 text-[11px] text-slate-500">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>Đúng</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>Sai</span>
+                    </div>
+                </div>
+                <div id="questionGrid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-1.5 max-h-[380px] overflow-y-auto pr-1">
+                    <!-- Render buttons via JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Main Container: TAB 2 - LÝ THUYẾT TRỌNG TÂM -->
+    <section id="theoryView" class="hidden max-w-7xl w-full mx-auto px-4 py-6 flex-1 flex flex-col gap-6">
+        <!-- Thanh tìm kiếm & lọc chuyên đề lý thuyết -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">Hệ Thống Lý Thuyết Trọng Tâm (Phủ Kín 150 Câu Hỏi)</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Tổng hợp 7 chuyên đề cốt lõi kèm bảng so sánh, công thức giải nhanh và liên kết luyện tập trực tiếp</p>
+                </div>
+                <div class="relative w-full sm:w-80">
+                    <input type="text" id="theorySearchInput" placeholder="Tìm khái niệm (vd: Ribosome, Hardy, C4...)" class="w-full pl-9 pr-4 py-2 text-sm bg-slate-100 border border-transparent focus:border-emerald-500 focus:bg-white rounded-xl focus:outline-none transition">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Bộ lọc nhanh 7 chuyên đề -->
+            <div id="theoryTopicFilters" class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                <!-- Render topic filter pills via JS -->
+            </div>
+        </div>
+
+        <!-- Nội dung các chuyên đề lý thuyết -->
+        <div id="theoryCardsContainer" class="grid grid-cols-1 gap-6">
+            <!-- Render theory topics via JS -->
+        </div>
+    </section>
+
+    <!-- Custom Modal thông báo (thay thế alert/confirm) -->
+    <div id="customModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100">
+            <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Xác nhận</h3>
+            <p id="modalMessage" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+            <div class="mt-6 flex justify-end gap-2.5">
+                <button id="modalCancelBtn" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Hủy</button>
+                <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================================
+        // DỮ LIỆU ĐẦY ĐỦ 150 CÂU HỎI (ĐỀ 1: 50 CÂU, ĐỀ 2: 50 CÂU, ĐỀ 3: 50 CÂU)
+        // ============================================================================
+        const QUESTIONS_DB = [
+            // ==================== ĐỀ 1 (50 CÂU) ====================
+            {
+                id: "1-1", exam: 1, num: 1,
+                q: "Trong các loại tế bào sau, tế bào nào có pha G1 kéo dài nhất?",
+                options: ["Tế bào ruột già", "Tế bào ruột non", "Tế bào thần kinh", "Tế bào phôi"],
+                ans: 2,
+                exp: "Chọn C. Tế bào thần kinh ở người trưởng thành hầu như không phân chia nữa; chúng đi vào pha G0 (một dạng kéo dài vô hạn của pha G1) để thực hiện chức năng biệt hóa chuyên biệt suốt đời."
+            },
+            {
+                id: "1-2", exam: 1, num: 2,
+                q: "Sự hóa đen của bướm sâu đo bạch dương (Biston betularia) ở vùng công nghiệp nước Anh cuối thế kỉ XIX và nửa đầu thế kỉ XX là do:",
+                options: [
+                    "Sự phát triển mạnh mẽ của công nghiệp nước Anh làm ô nhiễm môi trường",
+                    "Do thân cây Bạch dương bị bụi than bám vào",
+                    "Bướm sâu đo bạch dương phải ngụy trang để thích nghi với môi trường sống",
+                    "Do xuất hiện đột biến gen trội đa hiệu: chi phối màu đen ở cánh bướm và làm tăng sức sống của bướm"
+                ],
+                ans: 3,
+                exp: "Chọn D. Theo học thuyết tiến hóa hiện đại, dạng bướm đen xuất hiện là do phát sinh đột biến gen trội đa hiệu (vừa quy định sắc tố đen ở cánh vừa tăng sức sống). Môi trường ô nhiễm bụi than đóng vai trò là nhân tố chọn lọc tự nhiên giữ lại dạng đột biến này."
+            },
+            {
+                id: "1-3", exam: 1, num: 3,
+                q: "Sắp xếp nào dưới đây là đúng cho tổ chức sự sống, từ đơn giản đến phức tạp?",
+                options: [
+                    "Tế bào, mô, cơ quan, hệ cơ quan",
+                    "Hệ cơ quan, cơ quan, mô, tế bào",
+                    "Tế bào, cơ quan, hệ cơ quan, mô",
+                    "Tế bào, cơ quan, mô, hệ cơ quan"
+                ],
+                ans: 0,
+                exp: "Chọn A. Các cấp độ tổ chức trong cơ thể đa bào đi từ đơn vị cơ bản đến phức tạp dần: Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể."
+            },
+            {
+                id: "1-4", exam: 1, num: 4,
+                q: "Hiện tượng nào là sinh sản sinh dưỡng?",
+                options: [
+                    "Giun, đỉa bị đứt đôi vẫn có thể trở lại bình thường",
+                    "Đuôi thằn lằn mọc trở lại sau khi bị đứt",
+                    "Trứng ong không được thụ tinh phát triển thành ong đực",
+                    "Càng tôm, cua bị gãy có thể tái sinh trở lại"
+                ],
+                ans: 0,
+                exp: "Chọn A. Giun, đỉa bị đứt đôi thì mỗi mảnh có thể tái sinh phần mất đi để tạo thành 2 cá thể hoàn chỉnh mới (sinh sản vô tính bằng phân mảnh / sinh dưỡng). Đuôi thằn lằn hay càng cua mọc lại chỉ là tái sinh bộ phận, không tạo cá thể mới; còn ong đực là trinh sản."
+            },
+            {
+                id: "1-5", exam: 1, num: 5,
+                q: "Hiện tượng có thể xuất hiện từ kết quả gen phân ly độc lập và tổ hợp tự do là:",
+                options: [
+                    "Hạn chế số loại giao tử tạo ra",
+                    "Con lai ít có sự sai khác so với bố mẹ",
+                    "Kiểu gen được di truyền ổn định qua các thế hệ",
+                    "Xuất hiện nhiều biến dị tái tổ hợp"
+                ],
+                ans: 3,
+                exp: "Chọn D. Theo quy luật phân li độc lập của Mendel, các cặp alen phân li độc lập và tổ hợp tự do trong giảm phân và thụ tinh làm xuất hiện vô số kiểu tổ hợp gen mới (biến dị tổ hợp), tạo nên sự đa dạng phong phú ở sinh vật."
+            },
+            {
+                id: "1-6", exam: 1, num: 6,
+                q: "Hợp chất hữu cơ đơn giản được hình thành đầu tiên trên trái đất là:",
+                options: ["Lipit", "Gluxit", "Cacbonhydrat", "ADN và ARN"],
+                ans: 2,
+                exp: "Chọn C. Trong giai đoạn tiến hóa hóa học, từ các chất vô cơ (CH4, NH3, H2, hơi nước...) dưới tác dụng nguồn năng lượng tự nhiên đã hình thành các hợp chất hữu cơ đơn giản chỉ gồm C và H (hidrocacbon), sau đó đến các hợp chất chứa C, H, O như Cacbonhydrat (đường đơn) và Lipit, rồi đến axit amin, nucleotit."
+            },
+            {
+                id: "1-7", exam: 1, num: 7,
+                q: "Trong một quần thể, số cá thể lông đỏ chiếm 64%, còn lại là lông màu trắng. Biết A: lông đỏ trội hoàn toàn so với lông trắng. Tần số alen A và a trong quần thể lần lượt bằng:",
+                options: ["0,2 và 0,8", "0,6 và 0,4", "0,8 và 0,2", "0,4 và 0,6"],
+                ans: 3,
+                exp: "Chọn D. Giả sử quần thể cân bằng di truyền: Lông đỏ (A-) = 64% = 0,64 ⇒ Lông trắng (aa) = 1 - 0,64 = 0,36. Tần số alen lặn a = √0,36 = 0,6. Tần số alen trội A = 1 - 0,6 = 0,4. Vậy tần số A và a lần lượt là 0,4 và 0,6."
+            },
+            {
+                id: "1-8", exam: 1, num: 8,
+                q: "Bộ sưu tập khổng lồ về bằng chứng của sự tiến hoá trên trái đất là:",
+                options: [
+                    "Di tích hoá thạch để lại trong các địa tầng",
+                    "Các học thuyết tiến hoá",
+                    "Sự phát triển của sinh giới qua các địa chất",
+                    "Di tích các cơ quan thoái hoá trên cơ thể sinh vật"
+                ],
+                ans: 0,
+                exp: "Chọn A. Hóa thạch là di tích của các sinh vật sống trong các thời đại trước để lại trong các lớp đất đá (địa tầng), là bằng chứng trực tiếp và là 'bộ sưu tập khổng lồ' ghi lại lịch sử tiến hóa của sinh giới."
+            },
+            {
+                id: "1-9", exam: 1, num: 9,
+                q: "Bước tiến bộ quan trọng giúp các dạng sống sinh ra các dạng giống chúng trong tiến hoá tiền sinh học là:",
+                options: [
+                    "Sự xuất hiện cơ chế tự sao chép",
+                    "Sự xuất hiện lớp màng sinh học",
+                    "Sự xuất hiện các enzym",
+                    "Sự xuất hiện các coaxecva"
+                ],
+                ans: 0,
+                exp: "Chọn A. Cơ chế tự sao chép (tự nhân đôi của axit nucleic) là bước ngoặt giúp truyền đạt thông tin di truyền qua các thế hệ, đảm bảo sinh vật sinh ra các thế hệ con giống mình."
+            },
+            {
+                id: "1-10", exam: 1, num: 10,
+                q: "Nòi địa lí là:",
+                options: [
+                    "Nhóm quần thể sống trong một sinh cảnh xác định",
+                    "Nhóm quần thể sống trong một môi trường sống xác định",
+                    "Nhóm quần thể phân bố trong các khu vực địa lí khác nhau",
+                    "Nhóm quần thể phân bố trong một khu vực địa lí xác định"
+                ],
+                ans: 3,
+                exp: "Chọn D. Theo định nghĩa SGK Sinh học 12: Nòi địa lí là nhóm quần thể phân bố trong một khu vực địa lí xác định. Hai nòi địa lí khác nhau có khu phân bố tách biệt nhau."
+            },
+            {
+                id: "1-11", exam: 1, num: 11,
+                q: "Chú thích nào sau đây là đúng với chu kỳ tế bào? (Theo sơ đồ chuẩn chu kỳ tế bào theo chiều kim đồng hồ bắt đầu từ pha sinh trưởng đầu tiên)",
+                options: [
+                    "(1) G2; (2) M; (3) G1; (4) S",
+                    "(1) S; (2) G2; (3) M; (4) G1",
+                    "(1) M; (2) G1; (3) S; (4) G2",
+                    "(1) G1; (2) S; (3) G2; (4) M"
+                ],
+                ans: 3,
+                svg: `<svg viewBox="0 0 260 220" class="w-60 h-48">
+                    <circle cx="130" cy="110" r="75" fill="none" stroke="#cbd5e1" stroke-width="18"/>
+                    <path d="M 130 35 A 75 75 0 0 1 205 110" fill="none" stroke="#10b981" stroke-width="18"/>
+                    <path d="M 205 110 A 75 75 0 0 1 130 185" fill="none" stroke="#3b82f6" stroke-width="18"/>
+                    <path d="M 130 185 A 75 75 0 0 1 65 147" fill="none" stroke="#f59e0b" stroke-width="18"/>
+                    <path d="M 65 147 A 75 75 0 0 1 130 35" fill="none" stroke="#ef4444" stroke-width="18"/>
+                    <text x="185" y="55" font-size="12" font-weight="bold" fill="#065f46">(1) G1</text>
+                    <text x="185" y="175" font-size="12" font-weight="bold" fill="#1e40af">(2) S</text>
+                    <text x="55" y="185" font-size="12" font-weight="bold" fill="#92400e">(3) G2</text>
+                    <text x="45" y="55" font-size="12" font-weight="bold" fill="#991b1b">(4) M</text>
+                    <text x="130" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">Chu kỳ tế bào</text>
+                </svg>`,
+                exp: "Chọn D. Trình tự chuẩn của một chu kỳ tế bào gồm kỳ trung gian (G1 → S → G2) và pha phân bào (M). Do đó thứ tự lần lượt là (1) G1; (2) S; (3) G2; (4) M."
+            },
+            {
+                id: "1-12", exam: 1, num: 12,
+                q: "Ở gian kỳ, cấu trúc nào của nhân có thể quan sát dưới kính hiển vi quang học?",
+                options: ["Sợi chromatine", "Màng nhân", "Chất nền nhân", "Hạch nhân"],
+                ans: 3,
+                exp: "Chọn D. Ở kỳ trung gian (gian kỳ), NST tháo xoắn cực đại thành sợi nhiễm sắc mảnh nên không thấy rõ từng NST, nhưng hạch nhân (nhân con) bắt màu đậm và có kích thước lớn nên quan sát rõ dưới kính hiển vi quang học."
+            },
+            {
+                id: "1-13", exam: 1, num: 13,
+                q: "Hình thức trinh sản gặp ở loài nào dưới đây?",
+                options: ["Thằn lằn, kỳ đà, gián", "Cá, ếch, nhái", "Nhện, ong, thạch sùng", "Mối, ong, kiến"],
+                ans: 3,
+                exp: "Chọn D. Trinh sản (trứng không thụ tinh phát triển thành cơ thể đơn bội) phổ biến ở các loài côn trùng bộ Cánh màng và Cánh bằng như ong, kiến, mối, rệp..."
+            },
+            {
+                id: "1-14", exam: 1, num: 14,
+                q: "Cấu trúc nào sau đây trong tế bào không chứa nucleic acid ?",
+                options: ["Nhân", "Lưới nội chất có hạt", "Ty thể", "Lưới nội chất trơn"],
+                ans: 3,
+                exp: "Chọn D. Nhân và ty thể chứa ADN, ARN; lưới nội chất có hạt đính nhiều ribosome (chứa rARN). Lưới nội chất trơn chỉ tổng hợp lipit, chuyển hóa đường và khử độc, không chứa nucleic acid."
+            },
+            {
+                id: "1-15", exam: 1, num: 15,
+                q: "Ribosome ở sinh vật nhân chuẩn có hằng số lắng là:",
+                options: ["70S (50S và 20S)", "70S (50S và 30S)", "80S (60S và 40S)", "80S (50S và 30S)"],
+                ans: 2,
+                exp: "Chọn C. Ribosome tế bào chất của sinh vật nhân thực (nhân chuẩn) là loại 80S, gồm tiểu phần lớn 60S và tiểu phần bé 40S (còn 70S gồm 50S và 30S là của sinh vật nhân sơ)."
+            },
+            {
+                id: "1-16", exam: 1, num: 16,
+                q: "Trong các dấu hiệu của sự sống, dấu hiệu độc đáo chỉ có ở cơ thể sống là:",
+                options: [
+                    "Trao đổi chất theo kiểu đồng hoá, dị hoá và sinh sản",
+                    "Trao đổi chất, sinh trưởng và vận động",
+                    "Sinh trưởng, cảm ứng",
+                    "Trao đổi chất và môi trường"
+                ],
+                ans: 0,
+                exp: "Chọn A. Vật vô sinh cũng có thể trao đổi chất với môi trường (như hòn đá bị bào mòn) hoặc tăng kích thước (tinh thể muối lớn lên). Chỉ cơ thể sống mới có trao đổi chất theo phương thức đồng hóa - dị hóa và khả năng tự sinh sản."
+            },
+            {
+                id: "1-17", exam: 1, num: 17,
+                q: "Pha tối diễn ra ở vị trí nào trong lục lạp?",
+                options: ["Ở màng trong", "Ở Thylakoid", "Ở chất nền Stroma", "Ở màng ngoài"],
+                ans: 2,
+                exp: "Chọn C. Pha sáng diễn ra ở màng thylakoid, còn pha tối (chu trình Calvin cố định CO2) diễn ra trong chất nền (Stroma) của lục lạp."
+            },
+            {
+                id: "1-18", exam: 1, num: 18,
+                q: "Sự sống đầu tiên xuất hiện ở môi trường:",
+                options: ["Trên mặt đất", "Trong lớp đất đá", "Trong nước đại dương", "Khí quyển nguyên thuỷ"],
+                ans: 2,
+                exp: "Chọn C. Những mầm mống sự sống đầu tiên hình thành trong nước đại dương nguyên thủy vì nước giúp hòa tan các chất, tạo điều kiện cho các phản ứng sinh hóa xảy ra và che chắn bức xạ tử ngoại."
+            },
+            {
+                id: "1-19", exam: 1, num: 19,
+                q: "Vi khuẩn được xếp vào nhóm tiền nhân (Prokaryota) phân biệt với tất cả các sinh vật còn lại trong nhóm nhân chuẩn (Eukaryota) dựa vào đặc điểm:",
+                options: [
+                    "ADN và protein trong tế bào chất chưa tạo thành tổ hợp và không có màng nhân bao quanh",
+                    "Thành tế bào vi khuẩn chứa axit axetic",
+                    "Roi bơi có cấu trúc đặc biệt",
+                    "Nhân có nhiều hạch nhân"
+                ],
+                ans: 0,
+                exp: "Chọn A. Đặc điểm cốt lõi của sinh vật tiền nhân (Prokaryota) là vùng nhân chưa có màng nhân bao bọc và ADN trần dạng vòng không liên kết với protein histon để tạo thành cấu trúc nhiễm sắc thể điển hình."
+            },
+            {
+                id: "1-20", exam: 1, num: 20,
+                q: "Sinh sản vô tính là:",
+                options: [
+                    "Kiểu sinh sản có sự kết hợp giữa giao tử đực và giao tử cái, con cái sinh ra giống nhau và giống bố mẹ",
+                    "Kiểu sinh sản có sự kết hợp giữa giao tử đực và giao tử cái, con cái sinh ra mang những đặc điểm di truyền của cả bố và mẹ",
+                    "Kiểu sinh sản không có sự kết hợp giữa giao tử đực và giao tử cái, con cái sinh ra giống nhau và giống mẹ",
+                    "Là tạo ra loài mới thông qua chiết, ghép, giâm cành"
+                ],
+                ans: 2,
+                exp: "Chọn C. Sinh sản vô tính là hình thức sinh sản không có sự hợp nhất của giao tử đực và giao tử cái, con cái được tạo ra từ một phần cơ thể mẹ (qua nguyên phân) nên giống nhau và giống hệt mẹ."
+            },
+            {
+                id: "1-21", exam: 1, num: 21,
+                q: "Trong giai đoạn tiến hoá hoá học các hợp chất hữu cơ đơn giản và phức tạp được hình thành nhờ:",
+                options: [
+                    "Sự đông tụ của các chất vô cơ",
+                    "Các nguồn năng lượng sinh học",
+                    "Các enzym",
+                    "Các nguồn năng lượng tự nhiên"
+                ],
+                ans: 3,
+                exp: "Chọn D. Ở giai đoạn tiến hóa hóa học chưa có sự sống nên chưa có enzym hay năng lượng sinh học. Các chất hữu cơ được tổng hợp từ chất vô cơ nhờ các nguồn năng lượng tự nhiên như bức xạ mặt trời, tia tử ngoại, phóng điện (sấm sét), hoạt động núi lửa..."
+            },
+            {
+                id: "1-22", exam: 1, num: 22,
+                q: "Các quần thể thường không cách li hoàn toàn với nhau và do vậy giữa các quần thể thường có sự trao đổi các cá thể hoặc giao tử. Hiện tượng này được gọi là:",
+                options: ["Luân chuyển gen", "Di nhập gen hay dòng gen", "Vận chuyển gen trong quần thể", "Biến đổi gen"],
+                ans: 1,
+                exp: "Chọn B. Sự lan truyền gen từ quần thể này sang quần thể khác thông qua sự di cư/nhập cư của các cá thể hoặc sự phát tán giao tử (hạt phấn, bào tử...) được gọi là di nhập gen (hay dòng gen)."
+            },
+            {
+                id: "1-23", exam: 1, num: 23,
+                q: "Ở sâu bọ, màu sắc tự vệ thường được biểu hiện bởi:",
+                options: [
+                    "Màu sắc ngụy trang, màu sắc bắt chước",
+                    "Màu sắc ngụy trang, màu sắc báo hiệu",
+                    "Màu sắc báo hiệu, màu sắc bắt chước",
+                    "Màu sắc ngụy trang, màu sắc tương phản"
+                ],
+                ans: 0,
+                exp: "Chọn A. Trong sinh học tiến hóa, màu sắc tự vệ ở côn trùng/sâu bọ điển hình gồm màu sắc ngụy trang (lẫn vào môi trường như sâu xanh giống lá cây) và màu sắc bắt chước (giả dạng loài có độc hoặc vật thể khác)."
+            },
+            {
+                id: "1-24", exam: 1, num: 24,
+                q: "Thể giao tử ở rêu có đặc điểm:",
+                options: [
+                    "Có cấu tạo đơn giản, gồm các cơ quan sinh dưỡng, sống độc lập và thời gian tồn tại lâu dài",
+                    "Có cấu tạo đơn giản, gồm các cơ quan sinh dưỡng",
+                    "Có cấu tạo đơn giản, gồm các cơ quan sinh dưỡng, sống độc lập và thời gian tồn tại ngắn",
+                    "Có cấu tạo đơn giản sống độc lập và thời gian tồn tại lâu dài"
+                ],
+                ans: 0,
+                exp: "Chọn A. Ở ngành Rêu, thể giao tử (1n - cây rêu trưởng thành) chiếm ưu thế trong vòng đời: có cấu tạo đơn giản (thân, lá nhỏ, rễ giả), sống tự dưỡng độc lập và tồn tại lâu dài; còn thể bào tử sống bám trên thể giao tử."
+            },
+            {
+                id: "1-25", exam: 1, num: 25,
+                q: "Đột biến được xem là một nhân tố tiến hóa vì:",
+                options: [
+                    "Đột biến ít ảnh hưởng đến sức sống và làm tăng số biến dị trong quần thể",
+                    "Đột biến không làm thay đổi tần số alen nhưng làm thay đổi vốn gen của quần thể",
+                    "Đột biến không làm thay đổi vốn gen nhưng làm thay đổi tần số alen của quần thể",
+                    "Đột biến làm thay đổi tần số alen và thành phần kiểu gen của quần thể"
+                ],
+                ans: 3,
+                exp: "Chọn D. Nhân tố tiến hóa là nhân tố làm biến đổi tần số alen và thành phần kiểu gen của quần thể. Đột biến tạo ra alen mới nên trực tiếp làm thay đổi cả tần số alen và thành phần kiểu gen của quần thể."
+            },
+            {
+                id: "1-26", exam: 1, num: 26,
+                q: "Sinh sản là:",
+                options: [
+                    "Sự sản sinh ra các cá thể mới giống cá thể ban đầu",
+                    "Sự kết hợp giữa giao tử đực và giao tử cái để tạo ra cá thể mới mang những đặc điểm di truyền của bố mẹ.",
+                    "Sự kết hợp giữa giao tử đực và giao tử cái để tạo ra cá thể mới.",
+                    "Sự sản sinh các cá thể mới đảm bảo sự phát triển liên tục của loài"
+                ],
+                ans: 3,
+                exp: "Chọn D. Định nghĩa khái quát nhất bao trùm cả sinh sản vô tính và hữu tính: Sinh sản là quá trình tạo ra những cá thể mới đảm bảo sự phát triển liên tục của loài."
+            },
+            {
+                id: "1-27", exam: 1, num: 27,
+                q: "Bào quan chỉ được bao bọc bởi một lớp màng là:",
+                options: ["Ty thể", "Golghi", "Lục lạp", "Lyzosome"],
+                ans: 3,
+                exp: "Chọn D. Ty thể và lục lạp có màng kép (2 lớp). Bộ máy Golgi gồm hệ thống túi dẹt xếp chồng lên nhau, còn Lysosome là bào quan dạng túi cầu điển hình có màng đơn (1 lớp màng photpholipit) chứa enzyme thủy phân."
+            },
+            {
+                id: "1-28", exam: 1, num: 28,
+                q: "Các bào quan nào dưới đây tham gia vào giải độc cho tế bào và cơ thể?",
+                options: [
+                    "Lysosome, perosysome, mạng lưới nội chất trơn, màng sinh chất",
+                    "Lysosome, perosysome, mạng lưới nội chất trơn, golgi",
+                    "Ribosome, perosysome, mạng lưới nội chất trơn, màng sinh chất",
+                    "Lysosome, ribosome, mạng lưới nội chất trơn, màng sinh chất"
+                ],
+                ans: 1,
+                exp: "Chọn B. Mạng lưới nội chất trơn (chứa enzyme khử độc thuốc, rượu), Peroxisome (phân giải H2O2 và chất độc), Lysosome (tiêu hủy vi khuẩn, chất lạ) và Golgi (đóng gói, xuất bào đào thải chất độc) phối hợp giải độc cho tế bào."
+            },
+            {
+                id: "1-29", exam: 1, num: 29,
+                q: "Nòi sinh thái là:",
+                options: [
+                    "Nhóm quần thể sống trên loài vật chủ xác định",
+                    "Nhóm quần thể thích nghi với những điều kiện sinh thái xác định",
+                    "Nhóm quần thể phân bố trong một khu vực địa lí xác định",
+                    "Nhóm quần thể có mùa sinh sản xác định"
+                ],
+                ans: 1,
+                exp: "Chọn B. Nòi sinh thái là nhóm quần thể thích nghi với những điều kiện sinh thái xác định (như bãi bồi ven sông so với vùng đất cao trong cùng một khu vực địa lí)."
+            },
+            {
+                id: "1-30", exam: 1, num: 30,
+                q: "Tế bào cần nguồn năng lượng cao phải chứa nhiều thành phần nào dưới đây?",
+                options: ["Nhân", "Ty thể", "Ribosome", "Roi"],
+                ans: 1,
+                exp: "Chọn B. Ty thể là 'nhà máy năng lượng' của tế bào, thực hiện hô hấp hiếu khí tạo phần lớn ATP. Do đó các tế bào hoạt động mạnh (tế bào cơ tim, tế bào gan, tinh trùng) chứa rất nhiều ty thể."
+            },
+            {
+                id: "1-31", exam: 1, num: 31,
+                q: "Hai loài Mao Lương: một loài thích nghi với môi trường bãi cỏ ẩm, một loài thích nghi với môi trường bờ ao. Hai loài trên đã được hình thành theo con đường:",
+                options: ["Sinh thái", "Cách li sinh sản", "Địa lí", "Lai xa và đa bội hóa"],
+                ans: 0,
+                exp: "Chọn A. Bãi cỏ ẩm và bờ ao là hai ổ sinh thái khác nhau trong cùng một khu vực địa lí. Vì vậy hai loài Mao lương này được hình thành bằng con đường cách li sinh thái."
+            },
+            {
+                id: "1-32", exam: 1, num: 32,
+                q: "Sinh sản sinh dưỡng ở thực vật là hình thức sinh sản trong đó cơ thể được hình thành từ:",
+                options: [
+                    "Thân, rễ, lá của cơ thể mẹ",
+                    "Hợp tử",
+                    "Bào tử",
+                    "Thân, lá, rễ của cơ thể bố mẹ"
+                ],
+                ans: 0,
+                exp: "Chọn A. Sinh sản sinh dưỡng ở thực vật là hình thức sinh sản vô tính mà cơ thể mới được hình thành trực tiếp từ một phần cơ quan sinh dưỡng (rễ, thân, lá) của một cơ thể mẹ duy nhất."
+            },
+            {
+                id: "1-33", exam: 1, num: 33,
+                q: "Trong hình dưới đây, tế bào 1 đang ở giai đoạn nào trong quá trình phân bào? (Theo thứ tự chuẩn 5 hình nguyên phân từ trái sang phải: Kỳ trung gian → Kỳ đầu → Kỳ giữa → Kỳ sau → Kỳ cuối)",
+                options: ["Kỳ sau", "Kỳ đầu", "Kỳ giữa", "Kỳ cuối"],
+                ans: 1,
+                svg: `<svg viewBox="0 0 320 90" class="w-full max-w-md h-24">
+                    <rect x="10" y="15" width="50" height="60" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                    <circle cx="35" cy="45" r="14" fill="none" stroke="#059669" stroke-dasharray="3,2"/>
+                    <path d="M30 40 L40 50 M40 40 L30 50" stroke="#047857" stroke-width="2"/>
+                    <text x="35" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#065f46">1. Kỳ đầu</text>
+
+                    <rect x="75" y="15" width="50" height="60" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+                    <line x1="85" y1="45" x2="115" y2="45" stroke="#475569" stroke-width="2"/>
+                    <text x="100" y="86" text-anchor="middle" font-size="10" fill="#64748b">2. Kỳ giữa</text>
+
+                    <rect x="140" y="15" width="50" height="60" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+                    <path d="M155 30 L165 35 L175 30 M155 60 L165 55 L175 60" fill="none" stroke="#475569" stroke-width="2"/>
+                    <text x="165" y="86" text-anchor="middle" font-size="10" fill="#64748b">3. Kỳ sau</text>
+
+                    <rect x="205" y="15" width="50" height="60" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+                    <circle cx="230" cy="32" r="8" fill="none" stroke="#475569"/>
+                    <circle cx="230" cy="58" r="8" fill="none" stroke="#475569"/>
+                    <text x="230" y="86" text-anchor="middle" font-size="10" fill="#64748b">4. Kỳ cuối</text>
+                </svg>`,
+                exp: "Chọn B. Trong sơ đồ chuẩn 5 giai đoạn phân bào ở đề thi sinh học tế bào (tế bào 1 ở vị trí đầu tiên của quá trình phân chia nhân: màng nhân bắt đầu tiêu biến, NST kép bắt đầu co xoắn), tế bào 1 đang ở Kỳ đầu."
+            },
+            {
+                id: "1-34", exam: 1, num: 34,
+                q: "Đối với những loài giao phối, tiêu chuẩn được xem là chủ yếu để phân biệt hai loài thân thuộc là:",
+                options: [
+                    "Tiêu chuẩn di truyền",
+                    "Tiêu chuẩn hình thái",
+                    "Tiêu chuẩn địa lí – sinh thái",
+                    "Tiêu chuẩn sinh lí – hóa sinh"
+                ],
+                ans: 0,
+                exp: "Chọn A. Đối với các loài sinh sản hữu tính (giao phối), tiêu chuẩn di truyền (biểu hiện qua sự cách li sinh sản: không giao phối được với nhau hoặc giao phối cho con lai bất thụ) là tiêu chuẩn chính xác và chủ yếu nhất."
+            },
+            {
+                id: "1-35", exam: 1, num: 35,
+                q: "Bằng phương pháp nguyên tử đánh dấu người ta đã theo dõi được 50% số phân tử Protein trong tế bào của người được đổi mới trong vòng 180 ngày. Ví dụ trên cho thấy dấu hiệu đặc trưng nào của sự sống?",
+                options: [
+                    "Khả năng sinh trưởng",
+                    "Khả năng trao đổi chất và năng lượng",
+                    "Khả năng cảm ứng và vận động",
+                    "Khả năng sinh sản"
+                ],
+                ans: 1,
+                exp: "Chọn B. Sự phân giải các phân tử protein cũ (dị hóa) và tổng hợp các phân tử protein mới thay thế (đồng hóa) chính là biểu hiện đặc trưng của quá trình trao đổi chất trong cơ thể sống."
+            },
+            {
+                id: "1-36", exam: 1, num: 36,
+                q: "Đặc điểm nào dưới đây đúng với túi bào tử của dương xỉ?",
+                options: [
+                    "Nằm ở mặt trên của lá, chứa các bào tử đơn bội",
+                    "Nằm ở mặt dưới của lá, chứa các bào tử đơn bội",
+                    "Nằm ở mặt dưới của lá, chứa các bào tử lưỡng bội",
+                    "Nằm ở mặt trên của lá, chứa các bào tử lưỡng bội"
+                ],
+                ans: 1,
+                exp: "Chọn B. Ở cây dương xỉ trưởng thành (2n), mặt dưới của lá già có các ổ túi bào tử màu nâu; bên trong túi bào tử giảm phân tạo ra các bào tử đơn bội (n)."
+            },
+            {
+                id: "1-37", exam: 1, num: 37,
+                q: "Theo quan điểm hiện đại, cơ sở vật chất chủ yếu của sự sống là:",
+                options: [
+                    "Axit Nucleic và Protein",
+                    "Lipit và Protein",
+                    "Protein và Gluxit",
+                    "Axit Nucleic và Lipit"
+                ],
+                ans: 0,
+                exp: "Chọn A. Hai đại phân tử sinh học giữ vai trò cốt lõi xây dựng nên cơ sở vật chất của sự sống là Axit Nucleic (lưu giữ, truyền đạt thông tin di truyền) và Protein (cấu trúc và xúc tác mọi hoạt động sống)."
+            },
+            {
+                id: "1-38", exam: 1, num: 38,
+                q: "Vòng đời của một loài sâu là:",
+                options: [
+                    "Trứng → nhộng → sâu non → sâu trưởng thành",
+                    "Trứng → sâu trưởng thành → sâu non → nhộng",
+                    "Trứng → nhộng → sâu trưởng thành",
+                    "Trứng → sâu non → nhộng → sâu trưởng thành"
+                ],
+                ans: 3,
+                exp: "Chọn D. Sâu bướm phát triển qua biến thái hoàn toàn gồm 4 giai đoạn nối tiếp: Trứng → Sâu non (ấu trùng) → Nhộng → Sâu trưởng thành (bướm)."
+            },
+            {
+                id: "1-39", exam: 1, num: 39,
+                q: "Quá trình nhân đôi ADN theo nguyên tắc “bán bảo toàn” có nghĩa là:",
+                options: [
+                    "Quá trình nhân đôi chỉ xảy ra ở một nửa của ADN mẹ",
+                    "ADN con giữ lại một nửa nguyên liệu của ADN mẹ",
+                    "Quá trình nhân đôi chỉ xảy ra ở một mạch của ADN mẹ",
+                    "ADN con gồm hai mạch mới được tổng hợp từ nguyên liệu của môi trường"
+                ],
+                ans: 1,
+                exp: "Chọn B. Nguyên tắc bán bảo toàn (giữ lại một nửa) có nghĩa là trong mỗi phân tử ADN con được tạo thành, có một mạch đơn là mạch cũ của ADN mẹ và một mạch đơn mới được tổng hợp từ nucleotit môi trường."
+            },
+            {
+                id: "1-40", exam: 1, num: 40,
+                q: "Thời gian của một chu kỳ tế bào phụ thuộc chủ yếu vào pha nào dưới đây?",
+                options: ["G2", "M", "S", "G1"],
+                ans: 3,
+                exp: "Chọn D. Thời gian của pha S, G2 và M tương đối ổn định ở các loại tế bào, trong khi pha G1 biến động rất lớn (từ vài chục phút ở tế bào phôi đến hàng năm hoặc suốt đời ở tế bào thần kinh), nên quyết định thời gian chu kỳ tế bào."
+            },
+            {
+                id: "1-41", exam: 1, num: 41,
+                q: "Nhóm quần thể sinh ra trên loài vật chủ xác định hoặc trên những phần khác nhau trên cơ thể vật chủ được gọi là:",
+                options: ["Nòi sinh thái", "Nòi sinh học", "Nòi địa lí", "Nòi sinh sản"],
+                ans: 1,
+                exp: "Chọn B. Nòi sinh học là nhóm quần thể kí sinh trên loài vật chủ xác định hoặc trên những phần khác nhau của cơ thể vật chủ (ví dụ rận đầu và rận thân ở người)."
+            },
+            {
+                id: "1-42", exam: 1, num: 42,
+                q: "Các loài sáo đen mỏ vàng, sáo đen trắng, sáo nâu hay rau dền gai và rau rền cơm có thể dễ dàng phân biệt qua tiêu chuẩn nào sau đây?",
+                options: [
+                    "Tiêu chuẩn sinh lí – hóa sinh",
+                    "Tiêu chuẩn hình thái",
+                    "Tiêu chuẩn địa lí – sinh thái",
+                    "Tiêu chuẩn di truyền"
+                ],
+                ans: 1,
+                exp: "Chọn B. Qua đặc điểm bên ngoài dễ quan sát như màu lông, màu mỏ của chim sáo hay có gai/không gai của rau dền, ta dễ dàng phân biệt chúng bằng tiêu chuẩn hình thái."
+            },
+            {
+                id: "1-43", exam: 1, num: 43,
+                q: "Nhận định sai về sinh trưởng, phát triển của thực vật?",
+                options: [
+                    "Thực vật lâu năm sinh trưởng liên tục, suốt đời",
+                    "Có sự xen kẽ giữa thế hệ thể bào tử và thế hệ giao tử theo một quy luật chặt chẽ",
+                    "Tốc độ sinh trưởng, phát triển ở thực vật tăng dần theo độ tuổi của cây",
+                    "Thực vật có giai đoạn sống tiềm sinh"
+                ],
+                ans: 2,
+                exp: "Chọn C. Tốc độ sinh trưởng của thực vật không tăng dần mãi theo độ tuổi; cây thường sinh trưởng nhanh ở giai đoạn non/trưởng thành, sau đó chậm dần khi cây già đi."
+            },
+            {
+                id: "1-44", exam: 1, num: 44,
+                q: "Bào quan làm nhiệm vụ tiêu hóa các phân tử, các bào quan già và các chất lạ là:",
+                options: ["Phức hệ golgi", "Ty thể", "Mạng lưới nội chất", "Lysosome"],
+                ans: 3,
+                exp: "Chọn D. Lysosome chứa nhiều loại enzyme thủy phân mạnh, thực hiện chức năng tiêu hóa nội bào: phân hủy đại phân tử, vi khuẩn, chất lạ và tự thực bào các bào quan già yếu."
+            },
+            {
+                id: "1-45", exam: 1, num: 45,
+                q: "Trong lịch sử phân chia thế giới hữu cơ thành các nhóm, khởi đầu mới chỉ tách thành 2 giới là:",
+                options: [
+                    "Tự dưỡng và dị dưỡng",
+                    "Sinh vật đơn bào và đa bào",
+                    "Vi khuẩn và nấm",
+                    "Thực vật và động vật"
+                ],
+                ans: 3,
+                exp: "Chọn D. Từ thời Aristotle và Carl Linnaeus (thế kỷ XVIII), sinh giới ban đầu chỉ được chia làm 2 giới lớn là Giới Thực vật và Giới Động vật."
+            },
+            {
+                id: "1-46", exam: 1, num: 46,
+                q: "Trong môi trường có DDT thì quần thể kháng DDT có khả năng:",
+                options: [
+                    "Sinh trưởng, phát triển chậm hơn",
+                    "Sinh trưởng, phát triển rất kém",
+                    "Sinh trưởng, phát triển tốt hơn",
+                    "Sinh trưởng, phát triển như bình thường"
+                ],
+                ans: 2,
+                exp: "Chọn C. Khi môi trường có thuốc trừ sâu DDT, các cá thể không mang gen kháng bị tiêu diệt, còn quần thể có kiểu gen kháng DDT thích nghi được nên sinh trưởng, phát triển và sinh sản tốt hơn hẳn."
+            },
+            {
+                id: "1-47", exam: 1, num: 47,
+                q: "Một quần thể có 1050 cá thể mang AA, 150 cá thể mang Aa và 300 cá thể aa. Tần số của alen A và a lần lượt là:",
+                options: ["0,75 và 0,25", "0,25 và 0,75", "0,35 và 0,65", "0,65 và 0,35"],
+                ans: 0,
+                exp: "Chọn A. Tổng số cá thể N = 1050 + 150 + 300 = 1500. Tần số kiểu gen: AA = 1050/1500 = 0,7; Aa = 150/1500 = 0,1; aa = 300/1500 = 0,2. Tần số alen A = 0,7 + (0,1 / 2) = 0,75; Tần số alen a = 1 - 0,75 = 0,25."
+            },
+            {
+                id: "1-48", exam: 1, num: 48,
+                q: "Nhận định sai về sự sinh trưởng, phát triển của động vật?",
+                options: [
+                    "Tốc độ tăng trưởng của các cơ quan bộ phận không đều, lúc nhanh lúc chậm",
+                    "Trong cùng một thời điểm, các cơ quan có cùng chức năng có tốc độ sinh trưởng, phát triển bằng nhau.",
+                    "Tốc độ tăng trưởng của các cơ quan bộ phận khác nhau là khác nhau qua các giai đoạn",
+                    "Mỗi động vật đều có giới hạn sinh trưởng, phát triển xác định"
+                ],
+                ans: 1,
+                exp: "Chọn B. Sự sinh trưởng và phát triển của các cơ quan ở động vật diễn ra không đồng đều; ngay cả các cơ quan có liên quan chức năng cũng có nhịp độ phát triển khác nhau tùy giai đoạn."
+            },
+            {
+                id: "1-49", exam: 1, num: 49,
+                q: "Các giai đoạn của hô hấp tế bào diễn ra theo trật tự nào?",
+                options: [
+                    "Chuỗi chuyền electron hô hấp → Chu trình Krebs → Đường phân",
+                    "Đường phân → Chuỗi chuyền electron hô hấp → Chu trình Krebs",
+                    "Đường phân → Chu trình Krebs → Chuỗi chuyền electron hô hấp",
+                    "Chu trình Krebs → Đường phân → Chuỗi chuyền electron hô hấp"
+                ],
+                ans: 2,
+                exp: "Chọn C. Hô hấp tế bào hiếu khí gồm 3 giai đoạn nối tiếp: (1) Đường phân (ở tế bào chất) → (2) Chu trình Krebs (ở chất nền ty thể) → (3) Chuỗi chuyền electron hô hấp (ở màng trong ty thể)."
+            },
+            {
+                id: "1-50", exam: 1, num: 50,
+                q: "Sự thẩm thấu là:",
+                options: [
+                    "Sự di chuyển của các phân tử chất tan qua màng",
+                    "Sự khuyếch tán của các phân tử nước qua màng",
+                    "Sự khuyếch tán của các phân tử đường qua màng",
+                    "Sự di chuyển của các ion qua màng"
+                ],
+                ans: 1,
+                exp: "Chọn B. Thẩm thấu là trường hợp đặc biệt của khuếch tán: sự di chuyển thụ động của các phân tử nước (dung môi) qua màng bán thấm từ nơi có thế nước cao (nồng độ chất tan thấp) sang nơi có thế nước thấp (nồng độ chất tan cao)."
+            },
+
+            // ==================== ĐỀ 2 (50 CÂU) ====================
+            {
+                id: "2-1", exam: 2, num: 1,
+                q: "Đường cấu tạo của phân tử ATP là:",
+                options: ["Ribose", "Deoxyribose", "Saccarose", "Xenlulose"],
+                ans: 0,
+                exp: "Chọn A. ATP (Adenosine triphosphate) là một ribonucleotit gồm 3 thành phần: bazơ nitơ Adenine, đường 5 cacbon Ribose và 3 nhóm photphat."
+            },
+            {
+                id: "2-2", exam: 2, num: 2,
+                q: "Sự phân bào làm cho:",
+                options: [
+                    "Cơ thể sinh vật có cấu trúc đặc trưng",
+                    "Số lượng tế bào trong cơ thể giảm đi",
+                    "Sự phân công chức năng của tế bào trong cơ thể được diễn ra",
+                    "Số lượng tế bào trong cơ thể tăng lên và thay thế các tế bào già và chết"
+                ],
+                ans: 3,
+                exp: "Chọn D. Phân bào (nguyên phân) giúp tăng số lượng tế bào để cơ thể lớn lên (sinh trưởng), đồng thời tái tạo mô, thay thế các tế bào già yếu hoặc bị tổn thương."
+            },
+            {
+                id: "2-3", exam: 2, num: 3,
+                q: "Theo thuyết Lamac biến đổi trên cơ thể sinh vật gồm:",
+                options: [
+                    "Biến đổi do ngoại cảnh và biến đổi xác định",
+                    "Biến đổi cá thể và biến đổi xác định",
+                    "Biến đổi cá thể và biến đổi ngoại cảnh",
+                    "Biến đổi do ngoại cảnh và do tập quán hoạt động ở động vật"
+                ],
+                ans: 3,
+                exp: "Chọn D. Theo Lamarck, sinh vật biến đổi dần dần do hai nguyên nhân chính: tác động trực tiếp của điều kiện ngoại cảnh và tập quán hoạt động của các cơ quan ở động vật (cơ quan dùng nhiều thì phát triển, ít dùng thì tiêu biến)."
+            },
+            {
+                id: "2-4", exam: 2, num: 4,
+                q: "Sản phẩm của pha sáng gồm có:",
+                options: ["ATP, NADP+ và O2", "ATP, NADPH", "ATP, NADPH và CO2", "ATP, NADPH và O2"],
+                ans: 3,
+                exp: "Chọn D. Pha sáng quang hợp sử dụng năng lượng ánh sáng để quang phân li nước và photphoryl hóa, tạo ra 3 sản phẩm: ATP, NADPH (cung cấp cho pha tối) và khí O2 giải phóng ra môi trường."
+            },
+            {
+                id: "2-5", exam: 2, num: 5,
+                q: "Điểm hạn chế của Đacuyn trong quan điểm và tiến hoá sinh giới là:",
+                options: [
+                    "Chưa giải thích được quá trình hình thành loài mới",
+                    "Chưa giải thích được sự hình thành các đặc điểm thích nghi",
+                    "Chưa chứng minh được nguồn gốc chung của sinh giới",
+                    "Chưa giải thích được cơ chế di truyền, biến dị"
+                ],
+                ans: 3,
+                exp: "Chọn D. Do hạn chế của khoa học thế kỷ XIX (chưa có di truyền học Mendel và sinh học phân tử), Darwin chưa giải thích được nguyên nhân phát sinh biến dị và cơ chế di truyền các biến dị."
+            },
+            {
+                id: "2-6", exam: 2, num: 6,
+                q: "Ví dụ nào sau đây là đúng đối với vận chuyển thụ động?",
+                options: [
+                    "Sự hấp thụ glucose nhờ vi nhung mao trên thành ruột",
+                    "Hấp thụ chọn lọc các hormone qua màng tế bào",
+                    "Vận chuyển insulin qua màng tế bào mạch máu",
+                    "Sự vận chuyển CO2 qua màng tế bào phổi"
+                ],
+                ans: 3,
+                exp: "Chọn D. CO2 là phân tử khí nhỏ không phân cực, khuếch tán trực tiếp qua lớp kép photpholipit của màng tế bào phế nang/mao mạch phổi theo chiều gradient nồng độ mà không tiêu tốn ATP."
+            },
+            {
+                id: "2-7", exam: 2, num: 7,
+                q: "Giai đoạn giao tử thể có bộ nhiễm sắc thể là:",
+                options: ["2n", "1/2n", "1n", "3n"],
+                ans: 2,
+                exp: "Chọn C. Trong chu trình sống xen kẽ thế hệ của thực vật, thể bào tử có bộ NST lưỡng bội (2n), giảm phân tạo bào tử (n) phát triển thành thể giao tử có bộ NST đơn bội (1n)."
+            },
+            {
+                id: "2-8", exam: 2, num: 8,
+                q: "Hai dạng năng lượng được phân chia dựa trên trạng thái tồn tại của chúng là:",
+                options: [
+                    "Động năng và thế năng",
+                    "Hoá năng và điện năng",
+                    "Điện năng và thế năng",
+                    "Động năng và hoá năng"
+                ],
+                ans: 0,
+                exp: "Chọn A. Dựa vào trạng thái tồn tại (sẵn sàng sinh công hay dự trữ), năng lượng được chia thành 2 dạng cơ bản là Động năng (năng lượng của sự chuyển động) và Thế năng (năng lượng dự trữ ở trạng thái tiềm ẩn)."
+            },
+            {
+                id: "2-9", exam: 2, num: 9,
+                q: "Phân tử nào làm tăng độ ổn định của màng sinh chất?",
+                options: ["Phospholipid", "Glicolipid", "Protein", "Cholesterol"],
+                ans: 3,
+                exp: "Chọn D. Ở tế bào động vật, các phân tử Cholesterol xen kẽ giữa các đuôi axit béo của lớp kép phospholipid giúp điều hòa tính linh hoạt và làm tăng độ ổn định cơ học của màng sinh chất."
+            },
+            {
+                id: "2-10", exam: 2, num: 10,
+                q: "Các phân tử phospholipid liên kết với nhau tạo thành lớp kép phospholipid trong màng sinh chất nhờ loại liên kết nào dưới đây?",
+                options: ["Liên kết ion", "Liên kết hydro", "Liên kết carbon", "Liên kết kỵ nước"],
+                ans: 3,
+                exp: "Chọn D. Các đuôi axit béo của phospholipid có tính kỵ nước nên quay vào nhau để tránh tiếp xúc với nước, hình thành tương tác (liên kết) kỵ nước giữ cho lớp kép ổn định."
+            },
+            {
+                id: "2-11", exam: 2, num: 11,
+                q: "Các giai đoạn của hô hấp tế bào diễn ra theo trật tự nào?",
+                options: [
+                    "Chuỗi chuyền electron hô hấp → Chu trình Krebs → Đường phân",
+                    "Đường phân → Chuỗi chuyền electron hô hấp → Chu trình Krebs",
+                    "Đường phân → Chu trình Krebs → Chuỗi chuyền electron hô hấp",
+                    "Chu trình Krebs → Đường phân → Chuỗi chuyền electron hô hấp"
+                ],
+                ans: 2,
+                exp: "Chọn C. Trình tự chuẩn của hô hấp tế bào là: Đường phân (tế bào chất) → Chu trình Krebs (chất nền ty thể) → Chuỗi chuyền electron hô hấp (màng trong ty thể)."
+            },
+            {
+                id: "2-12", exam: 2, num: 12,
+                q: "Sự khác nhau cơ bản giữa các đơn phân cấu tạo nên ADN và ARN là:",
+                options: [
+                    "Số nguyên tử oxy có trong phân tử đường của đơn phân",
+                    "Loại liên kết hóa học giữa các đơn phân trên một mạch",
+                    "Vị trí liên kết của phosphoric acid với đường",
+                    "Loại acid có trong mỗi đơn phân"
+                ],
+                ans: 0,
+                exp: "Chọn A. Đường của ARN là Ribose (C5H10O5), còn đường của ADN là Deoxyribose (C5H10O4 - mất đi 1 nguyên tử oxy ở vị trí cacbon số 2')."
+            },
+            {
+                id: "2-13", exam: 2, num: 13,
+                q: "Nhóm thực vật C3 gồm một vài đại diện sau:",
+                options: [
+                    "Rau dền, kê, các loại rau",
+                    "Mía, ngô, cỏ lông vực, cỏ gấu",
+                    "Dứa, xương rồng, thuốc bỏng",
+                    "Lúa, khoai, sắn, đậu"
+                ],
+                ans: 3,
+                exp: "Chọn D. Lúa, khoai, sắn, đậu là các đại diện điển hình của nhóm thực vật C3 (sống ở vùng ôn đới và nhiệt đới ẩm). Mía, ngô, rau dền là C4; dứa, xương rồng, thuốc bỏng là CAM."
+            },
+            {
+                id: "2-14", exam: 2, num: 14,
+                q: "Theo thuyết Darwin, động lực chính của quá trình chọn lọc nhân tạo là:",
+                options: [
+                    "Do đào thải các biến dị không có lợi",
+                    "Nhu cầu thị hiếu nhiều mặt của con người",
+                    "Do tác động của khoa học, kỹ thuật",
+                    "Bản năng sinh tồn của vật nuôi và cây trồng"
+                ],
+                ans: 1,
+                exp: "Chọn B. Trong chọn lọc nhân tạo, động lực thúc đẩy là nhu cầu kinh tế và thị hiếu thẩm mỹ nhiều mặt của con người (giữ lại cá thể có lợi cho người, đào thải cá thể bất lợi)."
+            },
+            {
+                id: "2-15", exam: 2, num: 15,
+                q: "Mô tả nào dưới đây là đúng về vi sợi và vi ống?",
+                options: [
+                    "Chứa các enzyme tiêu hóa",
+                    "Là nơi diễn ra tổng hợp protein",
+                    "Tham gia cấu trúc tế bào và vai trò vận chuyển",
+                    "Là nơi diễn ra quá trình quang hợp"
+                ],
+                ans: 2,
+                exp: "Chọn C. Vi ống, vi sợi và sợi trung gian cấu tạo nên khung xương tế bào: giúp duy trì hình dạng tế bào, neo giữ các bào quan và làm đường ray vận chuyển nội bào."
+            },
+            {
+                id: "2-16", exam: 2, num: 16,
+                q: "Sự khác biệt nhau về hằng số lắng của các ribosome loại 70S và 80S do yếu tố nào qui định?",
+                options: [
+                    "Số lượng các phân tử rARN và số lượng các phân tử protein",
+                    "Số lượng các phân tử protein",
+                    "Kích thước của các phân tử rARN",
+                    "Số lượng các phân tử rARN"
+                ],
+                ans: 0,
+                exp: "Chọn A. Hằng số lắng (S - Svedberg) phụ thuộc vào khối lượng và hình dạng phân tử. Ribosome 80S có số lượng phân tử rARN (4 loại) và số lượng protein nhiều hơn so với ribosome 70S (3 loại rARN và ít protein hơn)."
+            },
+            {
+                id: "2-17", exam: 2, num: 17,
+                q: "Khoảng không gian nằm trong màng trong của lục lạp được gọi là:",
+                options: ["Trung tâm phản ứng", "Stroma", "Chất nền", "Thylakoid"],
+                ans: 1,
+                exp: "Chọn B. Khoảng không gian bên trong màng trong bao quanh hệ thống thylakoid của lục lạp có tên khoa học chuyên biệt là Stroma (chất nền lục lạp - nơi chứa enzyme pha tối, ADN và ribosome lục lạp)."
+            },
+            {
+                id: "2-18", exam: 2, num: 18,
+                q: "Biến dị phát triển cá thể là:",
+                options: [
+                    "Những thể hiện về mức phản ứng của tính trạng diễn ra trong vòng sống cá thể",
+                    "Những thể hiện về mức phản ứng của tính trạng diễn ra trong vòng sống cá thể và những biến đổi về chương trình thực hiện thông tin di truyền trong quá trình phát triển cá thể",
+                    "Những tổ hợp sắp xếp gen mới mà đời con thu được khác với bố mẹ do sự phân ly độc lập và sự trao đổi chéo của các gen",
+                    "Những biến đổi về chương trình thực hiện thông tin di truyền trong quá trình phát triển cá thể"
+                ],
+                ans: 1,
+                exp: "Chọn B. Trong phân loại biến dị theo cơ chế phát sinh, biến dị phát triển cá thể (biến dị không di truyền) bao gồm cả biểu hiện mức phản ứng (thường biến) và sự điều chỉnh chương trình biểu hiện gen qua các giai đoạn phát triển cá thể."
+            },
+            {
+                id: "2-19", exam: 2, num: 19,
+                q: "Ở ngô, tần số xuất hiện kiểu hình thân trắng (đồng hợp tử lặn rr) là 0,25%. Tần số alen R và r lần lượt là:",
+                options: ["0,99; 0,01", "0,95; 0,05", "0,94; 0,06", "0,90; 0,10"],
+                ans: 1,
+                exp: "Chọn B. Tần số kiểu gen rr = 0,25% = 0,0025. Suy ra tần số alen lặn r = √0,0025 = 0,05. Tần số alen trội R = 1 - 0,05 = 0,95."
+            },
+            {
+                id: "2-20", exam: 2, num: 20,
+                q: "Mối quan hệ giữa sinh trưởng và phát triển là:",
+                options: [
+                    "Là 2 quá trình diễn ra song song, không có liên quan mật thiết với nhau",
+                    "Sinh trưởng diễn ra trước, phát triển diễn ra sau",
+                    "Sinh trưởng là điều kiện phát triển, phát triển làm thay đổi sinh trưởng của sinh vật",
+                    "Phát triển là điều kiện cho sinh trưởng, sinh trưởng lại làm thay đổi sự phát triển"
+                ],
+                ans: 2,
+                exp: "Chọn C. Sinh trưởng (tích lũy về lượng) và phát triển (biến đổi về chất) gắn bó mật thiết: sinh trưởng tạo tiền đề, điều kiện cho phát triển; ngược lại sự phát triển (phân hóa cơ quan, hoocmôn) thúc đẩy và làm thay đổi tốc độ sinh trưởng."
+            },
+            {
+                id: "2-21", exam: 2, num: 21,
+                q: "Quá trình lên men và hô hấp hiếu khí có giai đoạn chung là:",
+                options: ["Chuỗi chuyền electron", "Đường phân", "Chu trình Krebs", "Tổng hợp Acetyl – CoA"],
+                ans: 1,
+                exp: "Chọn B. Cả hô hấp hiếu khí và lên men (kị khí) đều bắt đầu bằng giai đoạn Đường phân ở tế bào chất (phân giải 1 Glucose thành 2 Axit pyruvic, 2 ATP và 2 NADH)."
+            },
+            {
+                id: "2-22", exam: 2, num: 22,
+                q: "Nuôi cấy mô là hình thức sinh sản nào dưới đây?",
+                options: ["Sinh sản sinh dưỡng", "Sự tái sinh bộ phận", "Sinh sản hữu tính", "Trinh sản"],
+                ans: 0,
+                exp: "Chọn A. Nuôi cấy mô tế bào thực vật sử dụng tế bào/mô từ cơ quan sinh dưỡng (lá, đỉnh sinh trưởng, rễ) để nhân bản vô tính thành cây hoàn chỉnh nên thuộc hình thức sinh sản sinh dưỡng nhân tạo."
+            },
+            {
+                id: "2-23", exam: 2, num: 23,
+                q: "Trong vòng đời của hầu hết các thực vật, giai đoạn nào chiếm ưu thế?",
+                options: [
+                    "Thể giao tử",
+                    "Cả 2 giai đoạn đều chiếm ưu thế",
+                    "Thể bào tử",
+                    "Thể bào tử ức chế thể giao tử"
+                ],
+                ans: 2,
+                exp: "Chọn C. Ngoại trừ ngành Rêu (thể giao tử chiếm ưu thế), ở hầu hết các ngành thực vật trên cạn khác (Dương xỉ, Hạt trần, Hạt kín), thể bào tử (2n) chiếm ưu thế tuyệt đối về kích thước và thời gian sống."
+            },
+            {
+                id: "2-24", exam: 2, num: 24,
+                q: "Thể giao tử ở rêu có đặc điểm:",
+                options: [
+                    "Là cơ thể trưởng thành, có cấu tạo đã phân hóa thành thân, rễ và lá",
+                    "Là cơ thể trưởng thành, có cấu tạo rất đơn giản ở dạng tản đã phân hóa thành thân, rễ và lá",
+                    "Là cơ thể trưởng thành, có cấu tạo rất đơn giản ở dạng hình tim đã phân hóa thành thân, rễ và lá",
+                    "Là cơ thể trưởng thành, có cấu tạo rất đơn giản ở dạng tản đã phân hóa thành thân, lá, rễ rêu là rễ giả đơn hoặc đa bào"
+                ],
+                ans: 3,
+                exp: "Chọn D. Cây rêu trưởng thành chính là thể giao tử (1n), cấu tạo rất đơn giản, chưa có mạch dẫn thật, chỉ có thân, lá nhỏ và rễ giả đơn bào hoặc đa bào làm nhiệm vụ bám và hút nước."
+            },
+            {
+                id: "2-25", exam: 2, num: 25,
+                q: "Sinh sản sinh dưỡng ở động vật gặp ở loài sinh vật nào dưới đây?",
+                options: ["Giun, đỉa, vắt", "Động vật bậc cao", "Động vật bậc thấp", "Nguyên sinh động vật"],
+                ans: 2,
+                exp: "Chọn C. Sinh sản sinh dưỡng (nảy chồi, phân mảnh) chỉ gặp ở các động vật bậc thấp có mức độ phân hóa mô chưa cao như Bọt biển, Ruột khoang (thủy tức, san hô), Giun dẹp..."
+            },
+            {
+                id: "2-26", exam: 2, num: 26,
+                q: "Trinh sản là hình thức:",
+                options: [
+                    "Trứng không được thụ tinh phát triển thành con đực có bộ NST đơn bội, còn trứng được thụ tinh sẽ phát triển thành con cái có bộ NST lưỡng bội.",
+                    "Trứng không được thụ tinh phát triển thành con cái có bộ NST đơn bội, còn trứng được thụ tinh sẽ phát triển thành con đực có bộ NST lưỡng bội.",
+                    "Trứng không được thụ tinh sẽ không phát triển thành con đực",
+                    "Trứng được thụ tinh sẽ phát triển thành ong chúa"
+                ],
+                ans: 0,
+                exp: "Chọn A. Ở loài ong, kiến: trinh sản là hiện tượng tế bào trứng không thụ tinh phát triển thành con đực đơn bội (n), còn trứng được thụ tinh phát triển thành con cái lưỡng bội (2n - ong chúa hoặc ong thợ)."
+            },
+            {
+                id: "2-27", exam: 2, num: 27,
+                q: "Định luật Hardy - Weinberg phản ánh:",
+                options: [
+                    "Sự thay đổi tần số alen và tần số kiểu gen",
+                    "Tần số các alen và tần số các kiểu gen là không đổi qua các thế hệ trong quần thể ngẫu phối ở điều kiện xác định",
+                    "Tần số các alen và tần số các kiểu gen là không đổi qua các thế hệ trong quần thể tự phối",
+                    "Tần số các alen và tần số các kiểu gen là không đổi qua các thế hệ"
+                ],
+                ans: 1,
+                exp: "Chọn B. Định luật Hardy - Weinberg phát biểu: Trong những điều kiện nhất định (quần thể lớn, ngẫu phối, không đột biến, không chọn lọc tự nhiên, không di nhập gen), tần số tương đối của các alen và thành phần kiểu gen duy trì không đổi qua các thế hệ."
+            },
+            {
+                id: "2-28", exam: 2, num: 28,
+                q: "Tế bào nào có hệ thống không bào phát triển?",
+                options: ["Động vật", "Thực vật", "Nấm", "Thực vật và nấm"],
+                ans: 1,
+                exp: "Chọn B. Tế bào thực vật trưởng thành có một không bào trung tâm rất lớn (chiếm tới 70-90% thể tích tế bào) giúp điều hòa áp suất thẩm thấu, dự trữ chất dinh dưỡng và sắc tố."
+            },
+            {
+                id: "2-29", exam: 2, num: 29,
+                q: "Nhiệm vụ của khoa học chọn giống là:",
+                options: [
+                    "Cải tiến các giống vật nuôi, cây trồng hiện có",
+                    "Tạo ra các giống sinh vật mới",
+                    "Cải tiến các giống sinh vật; tạo ra các giống mới đáp ứng nhu cầu của con người",
+                    "Tạo ra các giống cây trồng, vật nuôi mới"
+                ],
+                ans: 2,
+                exp: "Chọn C. Khoa học chọn giống bao gồm cả hai nhiệm vụ: bảo tồn, cải tiến nâng cao năng suất/chất lượng các giống hiện có và lai tạo, gây đột biến, chuyển gen để tạo ra giống mới phục vụ con người."
+            },
+            {
+                id: "2-30", exam: 2, num: 30,
+                q: "Ba thành phần cấu tạo nên đơn phân của nucleic acid là:",
+                options: [
+                    "Phosphoric acid, pentose, base nitric",
+                    "Phosphoric acid, glucose, base nitric",
+                    "Sulfuric acid, pentose, base nitric",
+                    "Sulfuric acid, glucose, base nitric"
+                ],
+                ans: 0,
+                exp: "Chọn A. Mỗi đơn phân nucleotide của ADN và ARN gồm 3 thành phần: 1 gốc axit photphoric (H3PO4), 1 phân tử đường 5 cacbon (pentose) và 1 bazơ nitơ."
+            },
+            {
+                id: "2-31", exam: 2, num: 31,
+                q: "Trong hoạt động hô hấp tế bào, nước được tạo ra từ giai đoạn nào sau đây?",
+                options: [
+                    "Lên men rượu",
+                    "Lên men lactic",
+                    "Chuyển điện tử",
+                    "Chuyển hóa Pyruvate thành Acetyl-CoA"
+                ],
+                ans: 2,
+                exp: "Chọn C. Ở cuối chuỗi chuyền điện tử hô hấp trên màng trong ty thể, O2 đóng vai trò là chất nhận electron cuối cùng kết hợp với H+ để tạo ra phân tử nước (H2O)."
+            },
+            {
+                id: "2-32", exam: 2, num: 32,
+                q: "Ribosome ở vi khuẩn có hằng số lắng là:",
+                options: ["80S (50S và 30S)", "70S (50S và 20S)", "70S (50S và 30S)", "80S (60S và 40S)"],
+                ans: 2,
+                exp: "Chọn C. Vi khuẩn là sinh vật nhân sơ nên có ribosome loại 70S, gồm tiểu phần lớn 50S và tiểu phần nhỏ 30S."
+            },
+            {
+                id: "2-33", exam: 2, num: 33,
+                q: "Sự thể hiện thông tin di truyền của một gen theo sơ đồ sau:",
+                options: [
+                    "ADN → polypeptide → mARN",
+                    "ADN → mARN → polypeptide",
+                    "mARN → polypeptide → ADN",
+                    "tARN → ADN → polypeptide"
+                ],
+                ans: 1,
+                exp: "Chọn B. Theo học thuyết trung tâm của sinh học phân tử: thông tin di truyền trên ADN được phiên mã sang mARN, sau đó mARN được dịch mã tại ribosome thành chuỗi polypeptide (protein)."
+            },
+            {
+                id: "2-34", exam: 2, num: 34,
+                q: "Tín hiệu để kết thúc quá trình dịch mã là:",
+                options: [
+                    "Khi trên mARN xuất hiện một trong ba codon UAG, AUG, UAA ở vị trí A của Ribosome",
+                    "Khi trên mARN xuất hiện một trong ba codon UAG, AAU, UAA ở vị trí A của Ribosome",
+                    "Khi trên mARN xuất hiện một trong ba codon UAG, AUA, UGA ở vị trí A của Ribosome",
+                    "Khi trên mARN xuất hiện một trong ba codon UAA, UAG, UGA ở vị trí A của Ribosome"
+                ],
+                ans: 3,
+                exp: "Chọn D. Ba bộ ba kết thúc trên mARN (theo chiều 5'→3') là UAA, UAG và UGA. Khi một trong ba bộ ba này đi vào vị trí A của ribosome, yếu tố giải phóng bám vào làm kết thúc dịch mã."
+            },
+            {
+                id: "2-35", exam: 2, num: 35,
+                q: "Thành phần cấu tạo nên một nhiễm sắc thể ở tế bào nhân chuẩn gồm:",
+                options: [
+                    "1 phân tử ADN, protein phi histon",
+                    "1 phân tử ARN, protein phi histon",
+                    "1 phân tử ADN, protein, ARN",
+                    "1 phân tử ADN, protein histon"
+                ],
+                ans: 3,
+                exp: "Chọn D. Ở sinh vật nhân chuẩn, đơn vị cấu trúc cơ bản của nhiễm sắc thể là nucleosome được cấu tạo từ phân tử ADN mạch kép xoắn quanh khối cầu protein histon."
+            },
+            {
+                id: "2-36", exam: 2, num: 36,
+                q: "Đặc trưng nào dưới đây giúp phân biệt được sự sống với những vật không mang sự sống?",
+                options: [
+                    "Có sự trao đổi chất với môi trường",
+                    "Có sự sinh trưởng, phát triển, sinh sản và di truyền",
+                    "Có sự phản ứng lại với các điều kiện sống khắc nghiệt",
+                    "Có sự cảm ứng với các kích thích từ môi trường"
+                ],
+                ans: 1,
+                exp: "Chọn B. Chỉ vật thể sống mới có khả năng tự điều chỉnh để sinh trưởng, phát triển theo chương trình di truyền và sinh sản tạo ra thế hệ mới mang đặc điểm di truyền của loài."
+            },
+            {
+                id: "2-37", exam: 2, num: 37,
+                q: "Quần thể phát tán ban đầu có cơ cấu 0,625 AA: 0,250 Aa: 0,125 aa. Cấu trúc di truyền của quần thể cân bằng theo Hardy - Weinberg là:",
+                options: [
+                    "0,6250 AA: 0,2500 Aa: 0,1250 aa",
+                    "0,5625 AA: 0,3750 Aa: 0,0625 aa",
+                    "0,6150 AA: 0,2600 Aa: 0,1250 aa",
+                    "0,6250 AA: 0,2250 Aa: 0,1500 aa"
+                ],
+                ans: 1,
+                exp: "Chọn B. Tính tần số alen ban đầu: p(A) = 0,625 + (0,250 / 2) = 0,75; q(a) = 1 - 0,75 = 0,25. Khi đạt cân bằng Hardy - Weinberg: AA = p² = 0,75² = 0,5625; Aa = 2pq = 2 × 0,75 × 0,25 = 0,3750; aa = q² = 0,25² = 0,0625."
+            },
+            {
+                id: "2-38", exam: 2, num: 38,
+                q: "Theo Darwin, các biến dị ở sinh vật bao gồm:",
+                options: [
+                    "Biến dị do tập quán và ngoại cảnh",
+                    "Biến dị tổ hợp và đột biến",
+                    "Biến dị cá thể và biến dị xác định",
+                    "Biến dị di truyền và không di truyền"
+                ],
+                ans: 2,
+                exp: "Chọn C. Darwin chia biến dị thành 2 loại: Biến dị xác định (biến đổi đồng loạt theo một hướng xác định dưới tác động trực tiếp của môi trường, ít ý nghĩa tiến hóa) và Biến dị cá thể (biến đổi riêng lẻ, vô hướng ở từng cá thể, di truyền được và là nguyên liệu chủ yếu của chọn lọc)."
+            },
+            {
+                id: "2-39", exam: 2, num: 39,
+                q: "Thể giao tử cái của cây hạt kín là một túi phôi chứa bao nhiêu nhân đơn bội?",
+                options: ["8 nhân", "4 nhân", "2 nhân", "1 nhân"],
+                ans: 0,
+                exp: "Chọn A. Đại bào tử (n) nguyên phân liên tiếp 3 lần tạo ra túi phôi (thể giao tử cái) điển hình chứa 8 nhân đơn bội (gồm 1 tế bào trứng, 2 tế bào kèm ở cực lỗ noãn, 3 tế bào đối cực và 2 nhân cực ở trung tâm)."
+            },
+            {
+                id: "2-40", exam: 2, num: 40,
+                q: "Trong tế bào các acid pyruvic được ôxi hoá để tạo thành chất (A). Chất (A) sau đó đi vào chu trình Krebs. Chất (A) là:",
+                options: ["Acetyl-CoA", "Acid acetic", "Glucose", "Acid lactic"],
+                ans: 0,
+                exp: "Chọn A. Trước khi đi vào chu trình Krebs ở chất nền ty thể, mỗi phân tử axit pyruvic (3C) bị oxy hóa loại 1 phân tử CO2 và gắn với coenzyme A để tạo thành Acetyl-CoA (2C)."
+            },
+            {
+                id: "2-41", exam: 2, num: 41,
+                q: "Sự thụ tinh kép ở cây hạt kín diễn ra do:",
+                options: [
+                    "2 tinh tử (n) thụ tinh với 1 giao tử cái (n) và một nhân thứ cấp (2n)",
+                    "2 tinh tử (n) thụ tinh với 2 giao tử cái (2n)",
+                    "1 tinh tử (n) thụ tinh với 1 giao tử cái (n) và một tinh tử (2n) thụ tinh với một nhân thứ cấp (2n)",
+                    "2 tinh tử (n) thụ tinh với 2 giao tử cái (n)"
+                ],
+                ans: 0,
+                exp: "Chọn A. Thụ tinh kép đặc trưng cho thực vật Hạt kín: 1 tinh tử (n) kết hợp với tế bào trứng (n) tạo hợp tử (2n); tinh tử thứ hai (n) kết hợp với nhân cực/nhân thứ cấp (2n) tạo nhân nội nhũ tam bội (3n)."
+            },
+            {
+                id: "2-42", exam: 2, num: 42,
+                q: "Sản phẩm quang hợp đầu tiên của chu trình C4 là:",
+                options: [
+                    "APG (acid phosphoglyceric)",
+                    "AOA (acid oxaloacetic)",
+                    "ALPG (andehyt phosphoglyceric)",
+                    "AM (acid malic)"
+                ],
+                ans: 1,
+                exp: "Chọn B. Ở thực vật C4, chất nhận CO2 đầu tiên là PEP (3C) dưới xúc tác của enzyme PEP-carboxylase tạo ra sản phẩm cố định CO2 đầu tiên là hợp chất 4 cacbon: AOA (axit oxaloaxetic)."
+            },
+            {
+                id: "2-43", exam: 2, num: 43,
+                q: "Quan niệm đúng đắn về tiến hoá của Lamac là:",
+                options: [
+                    "Mọi sinh vật đều nhất loạt phản ứng giống nhau trước cùng một điều kiện môi trường",
+                    "Những biến đổi do ngoại cảnh di truyền",
+                    "Mọi sinh vật đều thích nghi kịp thời và không loài nào bị đào thải",
+                    "Tiến hoá là sự phát triển mang tính kế thừa lịch sử"
+                ],
+                ans: 3,
+                exp: "Chọn D. Đóng góp lớn của Lamarck là đã bác bỏ quan niệm bất biến của loài, khẳng định sinh giới tiến hóa từ đơn giản đến phức tạp mang tính kế thừa lịch sử dưới tác động của ngoại cảnh."
+            },
+            {
+                id: "2-44", exam: 2, num: 44,
+                q: "Tính chất nào sau đây không phải là đặc tính của màng sinh chất ?",
+                options: ["Tính bất đối xứng", "Tính bảo thủ", "Tính tự khép kín", "Tính linh hoạt"],
+                ans: 1,
+                exp: "Chọn B. Theo mô hình khảm động, màng sinh chất có tính linh hoạt (các phân tử phospholipid và protein di chuyển được), tính tự khép kín và tính bất đối xứng giữa lớp trong và lớp ngoài. Màng không có 'tính bảo thủ'."
+            },
+            {
+                id: "2-45", exam: 2, num: 45,
+                q: "Động lực của chọn lọc tự nhiên theo Đacuyn là:",
+                options: [
+                    "Nhu cầu, thị hiếu của con người",
+                    "Quá trình đột biến",
+                    "Đấu tranh sinh tồn",
+                    "Quá trình lai xa và đa bội hoá"
+                ],
+                ans: 2,
+                exp: "Chọn C. Theo Darwin, sinh vật sinh sản rất nhanh trong khi nguồn sống có hạn dẫn đến cuộc đấu tranh sinh tồn khốc liệt — đây chính là động lực thúc đẩy chọn lọc tự nhiên."
+            },
+            {
+                id: "2-46", exam: 2, num: 46,
+                q: "Theo Darwin nhân tố chính quy định chiều hướng và tốc độ biến đổi của các giống vật nuôi, cây trồng là:",
+                options: ["Chọn lọc nhân tạo", "Biến dị xác định", "Biến dị cá thể", "Chọn lọc tự nhiên"],
+                ans: 0,
+                exp: "Chọn A. Chọn lọc nhân tạo do con người tiến hành theo mục tiêu xác định là nhân tố chính quy định chiều hướng và tốc độ biến đổi nhanh chóng của vật nuôi, cây trồng."
+            },
+            {
+                id: "2-47", exam: 2, num: 47,
+                q: "Kết quả của quá trình tiến hoá nhỏ là:",
+                options: [
+                    "Hình thành loài mới",
+                    "Quá trình hình thành các nhóm phân loại trên loài",
+                    "Quá trình phát sinh, phát triển của sự sống",
+                    "Quá trình đột biến, giao phối, cách li sinh sản của sinh vật"
+                ],
+                ans: 0,
+                exp: "Chọn A. Tiến hóa nhỏ là quá trình làm biến đổi cấu trúc di truyền của quần thể dẫn đến sự cách li sinh sản và kết quả cuối cùng là hình thành loài mới."
+            },
+            {
+                id: "2-48", exam: 2, num: 48,
+                q: "Cấp độ tác dụng quan trọng nhất của chọn lọc tự nhiên là:",
+                options: [
+                    "Cá thể và dưới cá thể",
+                    "Cá thể và quần thể",
+                    "Cá thể, dưới cá thể, quần thể, quần xã",
+                    "Quần thể, quần xã"
+                ],
+                ans: 1,
+                exp: "Chọn B. Chọn lọc tự nhiên tác động trực tiếp lên kiểu hình của từng cá thể, qua đó làm biến đổi tần số alen và thành phần kiểu gen của cả quần thể. Vì vậy cá thể và quần thể là hai cấp độ quan trọng nhất."
+            },
+            {
+                id: "2-49", exam: 2, num: 49,
+                q: "Nhận định đúng về quá trình vận chuyển chất trong cơ thể:",
+                options: [
+                    "Vật chất trong cơ thể luôn di chuyển từ nơi có nồng độ thấp sang nơi có nồng độ cao.",
+                    "Sự vận chuyển chủ động trong tế bào cần được cung cấp năng lượng",
+                    "Sự khuyếch tán là 1 hình thức vận chuyển chủ động",
+                    "Vận chuyển tích cực là sự thẩm thấu"
+                ],
+                ans: 1,
+                exp: "Chọn B. Vận chuyển chủ động (tích cực) đưa các chất đi ngược chiều gradient nồng độ (từ nơi nồng độ thấp sang cao) nên bắt buộc phải tiêu tốn năng lượng ATP và cần protein vận chuyển (bơm)."
+            },
+            {
+                id: "2-50", exam: 2, num: 50,
+                q: "Quan điểm tiến hoá hiện đại, phân biệt các loại thích nghi là:",
+                options: [
+                    "Thích nghi sinh thái, thích nghi địa lí",
+                    "Thích nghi tạm thời và thích nghi lâu dài",
+                    "Thích nghi cá thể và thích nghi quần thể",
+                    "Thích nghi kiểu hình, thích nghi kiểu gen"
+                ],
+                ans: 3,
+                exp: "Chọn D. Thuyết tiến hóa hiện đại phân biệt hai loại thích nghi: Thích nghi kiểu hình (thường biến giúp cá thể phản ứng linh hoạt trước môi trường, không di truyền) và Thích nghi kiểu gen (đặc điểm thích nghi hình thành qua chọn lọc tự nhiên trên cơ sở kiểu gen, di truyền được)."
+            },
+
+            // ==================== ĐỀ 3 (50 CÂU) ====================
+            {
+                id: "3-1", exam: 3, num: 1,
+                q: "Sắp xếp nào dưới đây là đúng cho tổ chức sự sống, từ đơn giản đến phức tạp?",
+                options: [
+                    "Tế bào, mô, cơ quan, hệ cơ quan",
+                    "Hệ cơ quan, cơ quan, mô, tế bào",
+                    "Tế bào, cơ quan, hệ cơ quan, mô",
+                    "Tế bào, cơ quan, mô, hệ cơ quan"
+                ],
+                ans: 0,
+                exp: "Chọn A. Trình tự tổ chức cơ thể đa bào từ thấp đến cao: Tế bào → Mô → Cơ quan → Hệ cơ quan."
+            },
+            {
+                id: "3-2", exam: 3, num: 2,
+                q: "Hiện tượng có thể xuất hiện từ kết quả gen phân ly độc lập và tổ hợp tự do là:",
+                options: [
+                    "Hạn chế số loại giao tử tạo ra",
+                    "Con lai ít có sự sai khác so với bố mẹ",
+                    "Kiểu gen được di truyền ổn định qua các thế hệ",
+                    "Xuất hiện nhiều biến dị tái tổ hợp"
+                ],
+                ans: 3,
+                exp: "Chọn D. Phân li độc lập và tổ hợp tự do tạo ra sự xáo trộn các alen của bố mẹ, làm xuất hiện nhiều biến dị tái tổ hợp ở đời con."
+            },
+            {
+                id: "3-3", exam: 3, num: 3,
+                q: "Hô hấp là quá trình:",
+                options: [
+                    "Oxy hoá các hợp chất hữu cơ thành CO2 và H2O, đồng thời tích luỹ năng lượng cần thiết cho các hoạt động của cơ thể",
+                    "Oxy hoá các hợp chất hữu cơ thành CO2 và H2O, đồng thời giải phóng năng lượng cần thiết cho các hoạt động của cơ thể",
+                    "Khử các hợp chất hữu cơ thành CO2 và H2O, đồng thời giải phóng năng lượng cần thiết cho các hoạt động của cơ thể",
+                    "Oxy hoá các hợp chất hữu cơ thành O2 và H2O, đồng thời giải phóng năng lượng cần thiết cho các hoạt động của cơ thể"
+                ],
+                ans: 1,
+                exp: "Chọn B. Hô hấp là quá trình dị hóa: oxy hóa hoàn toàn các hợp chất hữu cơ (chủ yếu là glucozo) thành CO2 và H2O, đồng thời giải phóng năng lượng (tích lũy trong ATP và tỏa nhiệt) cho hoạt động sống."
+            },
+            {
+                id: "3-4", exam: 3, num: 4,
+                q: "Ở sâu bọ, màu sắc tự vệ thường được biểu hiện bởi:",
+                options: [
+                    "Màu sắc ngụy trang, màu sắc bắt chước",
+                    "Màu sắc ngụy trang, màu sắc báo hiệu",
+                    "Màu sắc báo hiệu, màu sắc bắt chước",
+                    "Màu sắc ngụy trang, màu sắc tương phản"
+                ],
+                ans: 0,
+                exp: "Chọn A. Màu sắc tự vệ ở côn trùng/sâu bọ chủ yếu gồm màu sắc ngụy trang (hòa lẫn vào môi trường) và màu sắc bắt chước (giả dạng loài nguy hiểm hoặc vật vô tri)."
+            },
+            {
+                id: "3-5", exam: 3, num: 5,
+                q: "Ribosome ở sinh vật nhân chuẩn có hằng số lắng là:",
+                options: ["70S (50S và 20S)", "70S (50S và 30S)", "80S (60S và 40S)", "80S (50S và 30S)"],
+                ans: 2,
+                exp: "Chọn C. Ribosome ở sinh vật nhân chuẩn có hằng số lắng 80S, gồm tiểu phần lớn 60S và tiểu phần bé 40S."
+            },
+            {
+                id: "3-6", exam: 3, num: 6,
+                q: "Phát triển là:",
+                options: [
+                    "Sự thay đổi cả về hình thái, chức năng, kích thước của cơ thể sinh vật",
+                    "Sự thay đổi cả về khối lượng, kích thước, hình thái, chức năng sinh lý của cơ thể sinh vật",
+                    "Sự thay đổi về hình thái, chức năng của cơ thể sinh vật",
+                    "Sự thay đổi cả về khối lượng, kích thước, hình thái, chức năng của cơ thể sinh vật"
+                ],
+                ans: 1,
+                exp: "Chọn B. Phát triển là toàn bộ những biến đổi diễn ra trong chu trình sống của cá thể, bao gồm ba quá trình liên quan mật thiết: sinh trưởng (tăng khối lượng, kích thước), phân hóa tế bào và phát sinh hình thái, chức năng sinh lý của cơ thể."
+            },
+            {
+                id: "3-7", exam: 3, num: 7,
+                q: "Khái niệm nào sau đây đúng với khái niệm về sự sinh trưởng?",
+                options: [
+                    "Là sự tăng về kích thước và khối lượng của loài sinh vật trong giai đoạn lớn lên",
+                    "Là sự tăng về kích thước và khối lượng của cơ thể sinh vật trong vòng đời của cá thể đó",
+                    "Là sự tăng về chiều cao, khối lượng của sinh vật đó",
+                    "Là sự tăng về kích thước và khối lượng của loài sinh vật trong giai đoạn lớn lên"
+                ],
+                ans: 1,
+                exp: "Chọn B. Sinh trưởng là quá trình tăng lên về kích thước và khối lượng của cơ thể sinh vật (do tăng số lượng và kích thước tế bào) trong vòng đời của cá thể."
+            },
+            {
+                id: "3-8", exam: 3, num: 8,
+                q: "Giai đoạn bào tử thể có bộ nhiễm sắc thể là:",
+                options: ["1/2n", "1n", "3n", "2n"],
+                ans: 3,
+                exp: "Chọn D. Thể bào tử phát triển từ hợp tử sau thụ tinh nên mang bộ nhiễm sắc thể lưỡng bội (2n)."
+            },
+            {
+                id: "3-9", exam: 3, num: 9,
+                q: "Vòng đời của một loài sâu là:",
+                options: [
+                    "Trứng → nhộng → sâu non → sâu trưởng thành",
+                    "Trứng → sâu trưởng thành → sâu non → nhộng",
+                    "Trứng → nhộng → sâu trưởng thành",
+                    "Trứng → sâu non → nhộng → sâu trưởng thành"
+                ],
+                ans: 3,
+                exp: "Chọn D. Vòng đời biến thái hoàn toàn của sâu bướm gồm 4 giai đoạn: Trứng → Sâu non → Nhộng → Sâu trưởng thành (bướm)."
+            },
+            {
+                id: "3-10", exam: 3, num: 10,
+                q: "Vật chất di truyền trong tế bào là:",
+                options: ["ADN", "Protein", "ADN và ARN", "ARN"],
+                ans: 0,
+                exp: "Chọn A. Ở tất cả các loài sinh vật có cấu tạo tế bào (từ vi khuẩn đến động, thực vật), vật chất di truyền lưu giữ thông tin di truyền trong tế bào luôn là ADN (chỉ một số virus mới có vật chất di truyền là ARN)."
+            },
+            {
+                id: "3-11", exam: 3, num: 11,
+                q: "Nhận định nào sau đây không phải là chức năng của màng sinh chất:",
+                options: [
+                    "Thu nhận thông tin cho tế bào",
+                    "Vận chuyển các chất qua màng",
+                    "Bảo vệ tế bào khỏi tác động của môi trường",
+                    "Duy trì hình dạng và neo giữ các bào quan"
+                ],
+                ans: 3,
+                exp: "Chọn D. Duy trì hình dạng ổn định và neo giữ các bào quan trong tế bào chất là chức năng của khung xương tế bào (vi ống, vi sợi, sợi trung gian), không phải của màng sinh chất."
+            },
+            {
+                id: "3-12", exam: 3, num: 12,
+                q: "Quá trình tổng hợp ADN ở sinh vật nhân chuẩn có đặc điểm:",
+                options: [
+                    "Phân tử ADN dạng thẳng, có một điểm khởi đầu tái bản, tạo nên một đơn vị sao chép",
+                    "Phân tử ADN dạng vòng, có một điểm khởi đầu tái bản, tạo nên nhiều đơn vị sao chép",
+                    "Phân tử ADN dạng vòng, có nhiều điểm khởi đầu tái bản, tạo nên một đơn vị sao chép",
+                    "Phân tử ADN dạng thẳng, có nhiều điểm khởi đầu tái bản, tạo nên nhiều đơn vị sao chép"
+                ],
+                ans: 3,
+                exp: "Chọn D. Phân tử ADN ở sinh vật nhân chuẩn rất dài, có cấu trúc mạch kép dạng thẳng và chứa nhiều điểm khởi đầu tái bản (ori), tạo nên nhiều đơn vị sao chép cùng lúc để rút ngắn thời gian nhân đôi."
+            },
+            {
+                id: "3-13", exam: 3, num: 13,
+                q: "Ở người xương cụt là dấu vết của đuôi không được sử dụng. Cơ quan này được gọi là:",
+                options: ["Cơ quan tương tự", "Cơ quan tương đồng", "Cơ quan đột biến", "Cơ quan thoái hoá"],
+                ans: 3,
+                exp: "Chọn D. Cơ quan thoái hóa là cơ quan phát triển không đầy đủ ở cơ thể trưởng thành do không còn chức năng (hoặc chức năng tiêu giảm) ở loài hiện tại nhưng vốn phát triển ở tổ tiên (như xương cụt, ruột thừa, răng khôn ở người)."
+            },
+            {
+                id: "3-14", exam: 3, num: 14,
+                q: "Quá trình nhân đôi ADN theo nguyên tắc “bán bảo toàn” có nghĩa là:",
+                options: [
+                    "Quá trình nhân đôi chỉ xảy ra ở một nửa của ADN mẹ",
+                    "ADN con giữ lại một nửa nguyên liệu của ADN mẹ",
+                    "Quá trình nhân đôi chỉ xảy ra ở một mạch của ADN mẹ",
+                    "ADN con gồm hai mạch mới được tổng hợp từ nguyên liệu của môi trường"
+                ],
+                ans: 1,
+                exp: "Chọn B. Mỗi phân tử ADN con giữ lại một mạch khuôn từ ADN mẹ và tổng hợp mới một mạch bổ sung từ nucleotit tự do của môi trường."
+            },
+            {
+                id: "3-15", exam: 3, num: 15,
+                q: "Câu có nội dung đúng trong các câu sau đây là:",
+                options: [
+                    "Màu sắc ngụy trang xuất hiện ở sâu bọ không di truyền cho thế hệ sau",
+                    "Thích nghi kiểu hình biểu hiện qua đột biến",
+                    "Thích nghi kiểu hình ở sinh vật có thể di truyền",
+                    "Đôi cánh giống lá cây của bọ lá là biểu hiện thích nghi kiểu gen"
+                ],
+                ans: 3,
+                exp: "Chọn D. Hình dạng đôi cánh giống hệt chiếc lá của bọ lá là đặc điểm di truyền ổn định qua các thế hệ (do kiểu gen quy định, hình thành qua chọn lọc tự nhiên) nên thuộc thích nghi kiểu gen."
+            },
+            {
+                id: "3-16", exam: 3, num: 16,
+                q: "Chu trình Krebs diễn ra ở trong:",
+                options: ["Nhân", "Lục lạp", "Tế bào chất", "Ty thể"],
+                ans: 3,
+                exp: "Chọn D. Chu trình Krebs (chu trình axit citric) diễn ra trong chất nền của ty thể."
+            },
+            {
+                id: "3-17", exam: 3, num: 17,
+                q: "Theo Lamac, nguyên nhân chính khiến các loài biến đổi dần dần và liên tục là do:",
+                options: [
+                    "Tác động của đột biến",
+                    "Tập quán hoạt động",
+                    "Ngoại cảnh không đồng nhất và thường xuyên thay đổi",
+                    "Tác dụng của chọn lọc tự nhiên"
+                ],
+                ans: 2,
+                exp: "Chọn C. Theo Lamarck, điều kiện ngoại cảnh không đồng nhất và luôn thay đổi chậm chạp là nguyên nhân chính khiến sinh vật phải biến đổi dần dần để thích nghi."
+            },
+            {
+                id: "3-18", exam: 3, num: 18,
+                q: "Các quần thể thường không cách li hoàn toàn với nhau và do vậy giữa các quần thể thường có sự trao đổi các cá thể hoặc giao tử. Hiện tượng này được gọi là:",
+                options: ["Luân chuyển gen", "Di nhập gen hay dòng gen", "Vận chuyển gen trong quần thể", "Biến đổi gen"],
+                ans: 1,
+                exp: "Chọn B. Sự trao đổi cá thể hoặc giao tử giữa các quần thể làm thay đổi tần số alen được gọi là di nhập gen (dòng gen)."
+            },
+            {
+                id: "3-19", exam: 3, num: 19,
+                q: "Năng lượng tích luỹ trong các liên kết hoá học của các chất hữu cơ trong tế bào được gọi là:",
+                options: ["Hoá năng", "Nhiệt năng", "Điện năng", "Động năng"],
+                ans: 0,
+                exp: "Chọn A. Năng lượng tiềm ẩn trong các liên kết hóa học của các hợp chất hữu cơ (glucozo, lipit, ATP...) được gọi là hóa năng."
+            },
+            {
+                id: "3-20", exam: 3, num: 20,
+                q: "“Mức phản ứng là... của kiểu gen trước những điều kiện khác nhau của môi trường”. Từ thích hợp điền vào chỗ trống ở câu trên là:",
+                options: [
+                    "Giới hạn thường biến",
+                    "Biểu hiện thường biến",
+                    "Sự thay đổi của thường biến",
+                    "Mức độ của thường biến"
+                ],
+                ans: 0,
+                exp: "Chọn A. Định nghĩa chuẩn: Mức phản ứng là tập hợp các kiểu hình của cùng một kiểu gen tương ứng với các môi trường khác nhau (tức là giới hạn thường biến của một kiểu gen)."
+            },
+            {
+                id: "3-21", exam: 3, num: 21,
+                q: "Đặc điểm nào dưới đây liên quan đến sự giới hạn sinh trưởng ở sinh vật?",
+                options: [
+                    "Sinh trưởng, phát triển nhanh hay chậm tùy theo từng thời kỳ, tùy từng giai đoạn phát triển",
+                    "Sinh trưởng tới một giới hạn xác định thì dừng lại, giới hạn này tùy thuộc vào từng loài sinh vật",
+                    "Trong vòng đời của cơ thể sinh vật, giai đoạn đầu sinh trưởng nhanh sau đó giảm dần",
+                    "Sinh trưởng đến một giới hạn xác định thì quá trình phát triển mới diễn ra"
+                ],
+                ans: 1,
+                exp: "Chọn B. Mỗi loài sinh vật có giới hạn sinh trưởng đặc trưng do yếu tố di truyền quy định: khi đạt tới kích thước/khối lượng tối đa đặc trưng cho loài thì cơ thể ngừng lớn lên."
+            },
+            {
+                id: "3-22", exam: 3, num: 22,
+                q: "Trong vòng đời của rêu, giai đoạn nào chiếm ưu thế?",
+                options: [
+                    "Thể bào tử",
+                    "Thể bào tử ức chế thể giao tử",
+                    "Cả 2 giai đoạn đều chiếm ưu thế",
+                    "Thể giao tử"
+                ],
+                ans: 3,
+                exp: "Chọn D. Ở rêu, thể giao tử (1n - cây rêu xanh) sống tự dưỡng độc lập và chiếm ưu thế trong vòng đời."
+            },
+            {
+                id: "3-23", exam: 3, num: 23,
+                q: "Sự thẩm thấu là:",
+                options: [
+                    "Sự di chuyển của các phân tử chất tan qua màng",
+                    "Sự khuyếch tán của các phân tử nước qua màng",
+                    "Sự khuyếch tán của các phân tử đường qua màng",
+                    "Sự di chuyển của các ion qua màng"
+                ],
+                ans: 1,
+                exp: "Chọn B. Thẩm thấu là sự khuếch tán của các phân tử nước qua màng bán thấm từ vùng có thế nước cao đến vùng có thế nước thấp."
+            },
+            {
+                id: "3-24", exam: 3, num: 24,
+                q: "Cơ chế của sự sinh trưởng trong sinh vật nhân chuẩn là:",
+                options: [
+                    "Sự kết hợp giữa phân bào, phân hóa, phân bố tế bào",
+                    "Sự kết hợp giữa phân bào, phân hóa tế bào",
+                    "Sự kết hợp giữa nguyên phân, giảm phân và thụ tinh",
+                    "Sự sinh sản tế bào"
+                ],
+                ans: 1,
+                exp: "Chọn B. Ở sinh vật nhân chuẩn đa bào, sự sinh trưởng dựa trên sự kết hợp giữa quá trình phân bào (tăng số lượng tế bào) và phân hóa/tăng kích thước tế bào."
+            },
+            {
+                id: "3-25", exam: 3, num: 25,
+                q: "Chức năng tập trung, đóng gói sản phẩm tiết của Golgi được thực hiện như thế nào?",
+                options: [
+                    "Golgi tiếp nhận các sản phẩm từ mạng lưới nội chất hạt tại vùng cis-golgi, vận chuyển chúng theo chiều từ cis đến trans sau đó nạp vào các túi chế tiết",
+                    "Golgi tiếp nhận các sản phẩm từ mạng lưới nội chất trơn tại vùng trans-golgi, vận chuyển chúng theo chiều từ trans đến cis sau đó nạp vào các túi chế tiết",
+                    "Golgi tiếp nhận các sản phẩm từ mạng lưới nội chất hạt tại vùng trans-golgi, vận chuyển chúng theo chiều từ trans đến cis sau đó nạp vào các túi chế tiết",
+                    "Golgi tiếp nhận các sản phẩm từ mạng lưới nội chất trơn tại vùng cis-golgi, vận chuyển chúng theo chiều từ cis đến trans sau đó nạp vào các túi chế tiết"
+                ],
+                ans: 0,
+                exp: "Chọn A. Bộ máy Golgi có tính phân cực: mặt nhập (cis-Golgi) hướng về mạng lưới nội chất hạt để nhận túi vận chuyển chứa protein, biến đổi và chuyển dần sang mặt xuất (trans-Golgi) để đóng gói vào túi tiết."
+            },
+            {
+                id: "3-26", exam: 3, num: 26,
+                q: "Pha sáng diễn ra ở vị trí nào của lục lạp?",
+                options: ["Ở màng trong", "Ở màng ngoài", "Ở chất nền", "Ở thylacoit"],
+                ans: 3,
+                exp: "Chọn D. Hệ sắc tố quang hợp và chuỗi chuyền điện tử quang hợp nằm trên màng thylakoid nên pha sáng diễn ra tại thylakoid."
+            },
+            {
+                id: "3-27", exam: 3, num: 27,
+                q: "Biến dị tái tổ hợp là:",
+                options: [
+                    "Những thể hiện về mức phản ứng của tính trạng diễn ra trong vòng sống cá thể và những biến đổi về chương trình thực hiện thông tin di truyền trong quá trình phát triển cá thể",
+                    "Những thể hiện về mức phản ứng của tính trạng diễn ra trong vòng sống cá thể",
+                    "Những tổ hợp sắp xếp gen mới mà đời con thu được khác với bố mẹ do sự phân ly độc lập và sự trao đổi chéo của các gen",
+                    "Những biến đổi về chương trình thực hiện thông tin di truyền trong quá trình phát triển cá thể"
+                ],
+                ans: 2,
+                exp: "Chọn C. Biến dị tái tổ hợp (biến dị tổ hợp) là sự sắp xếp lại các gen vốn có của bố mẹ thông qua phân li độc lập, trao đổi chéo NST và thụ tinh tạo ra các tổ hợp gen mới ở đời con."
+            },
+            {
+                id: "3-28", exam: 3, num: 28,
+                q: "Trong vòng đời của cây dương xỉ, giai đoạn nào chiếm ưu thế?",
+                options: [
+                    "Thể giao tử",
+                    "Thể bào tử",
+                    "Cả 2 giai đoạn đều chiếm ưu thế",
+                    "Thể bào tử ức chế thể giao tử"
+                ],
+                ans: 1,
+                exp: "Chọn B. Ở dương xỉ, cây dương xỉ trưởng thành (2n) là thể bào tử có rễ, thân, lá thật và hệ mạch dẫn hoàn chỉnh, chiếm ưu thế hoàn toàn so với nguyên tản (thể giao tử nhỏ bé, sống ngắn)."
+            },
+            {
+                id: "3-29", exam: 3, num: 29,
+                q: "Giai đoạn đường phân diễn ra ở trong:",
+                options: ["Tế bào chất", "Lục lạp", "Nhân", "Ty thể"],
+                ans: 0,
+                exp: "Chọn A. Đường phân là giai đoạn phân giải đường glucose diễn ra trong bào tương (tế bào chất), không cần oxy."
+            },
+            {
+                id: "3-30", exam: 3, num: 30,
+                q: "Cơ chế của sự sinh trưởng trong sinh vật nhân sơ là:",
+                options: [
+                    "Sự tổng hợp các protein, gluxit của tế bào",
+                    "Sự tích lũy các chất dinh dưỡng của tế bào",
+                    "Sự sinh sản tế bào",
+                    "Sự phân chia tế bào"
+                ],
+                ans: 3,
+                exp: "Chọn D. Sinh vật nhân sơ (vi khuẩn) là cơ thể đơn bào nên sinh trưởng của quần thể vi khuẩn thực chất là sự tăng số lượng tế bào thông qua sự phân chia tế bào (trực phân / phân đôi)."
+            },
+            {
+                id: "3-31", exam: 3, num: 31,
+                q: "Pha tối diễn ra ở vị trí nào trong lục lạp?",
+                options: ["Ở màng trong", "Ở Thylakoid", "Ở chất nền Stroma", "Ở màng ngoài"],
+                ans: 2,
+                exp: "Chọn C. Pha tối quang hợp diễn ra trong chất nền Stroma của lục lạp."
+            },
+            {
+                id: "3-32", exam: 3, num: 32,
+                q: "Đột biến gen là:",
+                options: [
+                    "Những biến đổi về thành phần base của ADN làm biến đổi cấu trúc và chức năng của gen",
+                    "Những thay đổi số lượng của cả bộ nhiễm sắc thể",
+                    "Những thay đổi số lượng ở các đôi nhiễm sắc thể riêng rẽ",
+                    "Những biến đổi liên quan đến những đoạn khác nhau trên nhiễm sắc thể"
+                ],
+                ans: 0,
+                exp: "Chọn A. Đột biến gen là những biến đổi trong cấu trúc của gen (liên quan đến một hoặc một số cặp nucleotit/thành phần base của ADN) có thể làm biến đổi chức năng của gen."
+            },
+            {
+                id: "3-33", exam: 3, num: 33,
+                q: "Cơ quan tương đồng là những cơ quan:",
+                options: [
+                    "Bắt nguồn từ một cơ quan tổ tiên, thực hiện chức năng giống nhau",
+                    "Bắt nguồn từ một cơ quan tổ tiên, có thể thực hiện các chức năng khác nhau",
+                    "Có nguồn gốc khác nhau, có kiểu cấu tạo giống nhau",
+                    "Bắt nguồn từ một cơ quan và hiện tại đã thoái hoá"
+                ],
+                ans: 1,
+                exp: "Chọn B. Cơ quan tương đồng là những cơ quan nằm ở vị trí tương ứng trên cơ thể, có cùng nguồn gốc phôi sinh từ một cơ quan ở loài tổ tiên nhưng hiện tại có thể thực hiện các chức năng khác nhau (ví dụ: tay người, cánh dơi, vây cá voi)."
+            },
+            {
+                id: "3-34", exam: 3, num: 34,
+                q: "Biến dị gồm những biến đổi liên quan đến:",
+                options: [
+                    "Kiểu hình, không liên quan đến vật chất di truyền của cơ thể",
+                    "Chương trình thể hiện thông tin di truyền trong quá trình phát triển cá thể",
+                    "Vật chất di truyền của cơ thể và do quá trình tái tổ hợp",
+                    "Kiểu hình, vật chất di truyền, chương trình thực hiện thông tin di truyền"
+                ],
+                ans: 3,
+                exp: "Chọn D. Khái niệm biến dị đầy đủ bao gồm mọi biến đổi ở sinh vật liên quan đến: vật chất di truyền (đột biến, tái tổ hợp), chương trình biểu hiện gen và kiểu hình (thường biến)."
+            },
+            {
+                id: "3-35", exam: 3, num: 35,
+                q: "Sự vận chuyển chất dinh dưỡng sau quá trình tiêu hoá qua lông ruột vào máu ở người theo cách nào sau đây?",
+                options: [
+                    "Vận chuyển tích cực",
+                    "Vận chuyển khuyếch tán",
+                    "Vận chuyển thụ động",
+                    "Vận chuyển thụ động và vận chuyển chủ động"
+                ],
+                ans: 3,
+                exp: "Chọn D. Quá trình hấp thụ chất dinh dưỡng ở ruột non diễn ra theo cả hai cơ chế: vận chuyển thụ động (khuếch tán theo chênh lệch nồng độ khi nồng độ chất trong ruột cao) và vận chuyển chủ động (tích cực nhờ bơm protein và ATP khi nồng độ chất trong ruột thấp)."
+            },
+            {
+                id: "3-36", exam: 3, num: 36,
+                q: "Thường biến là:",
+                options: [
+                    "Những biến đổi kiểu hình không làm thay đổi kiểu gen",
+                    "Những biến dị di truyền",
+                    "Những biến đổi của phân tử ADN",
+                    "Những biến đổi cấu trúc và số lượng nhiễm sắc thể"
+                ],
+                ans: 0,
+                exp: "Chọn A. Thường biến là những biến đổi ở kiểu hình của cùng một kiểu gen phát sinh trong đời cá thể dưới ảnh hưởng trực tiếp của môi trường, không làm biến đổi kiểu gen nên không di truyền."
+            },
+            {
+                id: "3-37", exam: 3, num: 37,
+                q: "Hình dưới đây là mô tả cấu trúc loại tế bào nào? (Sơ đồ tế bào nhân thực điển hình có thành xenlulozo dày bao ngoài, lục lạp màu xanh, không bào trung tâm lớn)",
+                options: ["Tế bào thực vật", "Tế bào nấm men", "Tế bào động vật", "Tế bào vi khuẩn"],
+                ans: 0,
+                svg: `<svg viewBox="0 0 240 160" class="w-60 h-40">
+                    <rect x="20" y="15" width="200" height="130" rx="16" fill="#dcfce7" stroke="#15803d" stroke-width="5"/>
+                    <rect x="27" y="22" width="186" height="116" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+                    <ellipse cx="135" cy="80" rx="55" ry="38" fill="#bae6fd" stroke="#0284c9" stroke-width="1.5"/>
+                    <text x="135" y="84" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">Không bào lớn</text>
+                    <circle cx="58" cy="55" r="18" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+                    <text x="58" y="58" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">Nhân</text>
+                    <ellipse cx="60" cy="105" rx="18" ry="10" fill="#4ade80" stroke="#166534" stroke-width="1.5"/>
+                    <text x="60" y="108" text-anchor="middle" font-size="8" font-weight="bold" fill="#14532d">Lục lạp</text>
+                </svg>`,
+                exp: "Chọn A. Dấu hiệu nhận biết đặc trưng trong sơ đồ cấu trúc tế bào thực vật: có thành tế bào bằng cellulose hình khối đa giác vững chắc, có lục lạp quang hợp và có không bào trung tâm kích thước lớn."
+            },
+            {
+                id: "3-38", exam: 3, num: 38,
+                q: "Chú thích nào sau đây là đúng trong cấu trúc lục lạp? (Theo sơ đồ cấu trúc lục lạp chuẩn SGK Sinh học 10)",
+                options: [
+                    "(1) màng ngoài; (2) thylakoid; (3) xoang thilakoid; (4) grana; (5) stroma; (6) màng trong",
+                    "(1) màng ngoài; (2) xoang thilakoid; (3) grana; (4) thylakoid; (5) stroma; (6) màng trong",
+                    "(1) màng ngoài; (2) grana; (3) xoang thilakoid; (4) thylakoid; (5) stroma; (6) màng trong",
+                    "(1) màng ngoài; (2) thylakoid; (3) grana; (4) xoang thilakoid; (5) stroma; (6) màng trong"
+                ],
+                ans: 3,
+                svg: `<svg viewBox="0 0 280 150" class="w-72 h-40">
+                    <ellipse cx="140" cy="75" rx="115" ry="55" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+                    <ellipse cx="140" cy="75" rx="107" ry="48" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+                    <rect x="75" y="55" width="36" height="8" rx="4" fill="#16a34a"/>
+                    <rect x="75" y="65" width="36" height="8" rx="4" fill="#16a34a"/>
+                    <rect x="75" y="75" width="36" height="8" rx="4" fill="#16a34a"/>
+                    <rect x="75" y="85" width="36" height="8" rx="4" fill="#16a34a"/>
+                    <rect x="155" y="58" width="36" height="8" rx="4" fill="#16a34a"/>
+                    <rect x="155" y="68" width="36" height="8" rx="4" fill="#16a34a"/>
+                    <rect x="155" y="78" width="36" height="8" rx="4" fill="#16a34a"/>
+                    <line x1="111" y1="69" x2="155" y2="69" stroke="#16a34a" stroke-width="3"/>
+                    <text x="22" y="25" font-size="9" font-weight="bold" fill="#14532d">(1) Màng ngoài</text>
+                    <text x="195" y="25" font-size="9" font-weight="bold" fill="#14532d">(6) Màng trong</text>
+                    <text x="65" y="45" font-size="9" font-weight="bold" fill="#15803d">(2) Thylakoid</text>
+                    <text x="65" y="107" font-size="9" font-weight="bold" fill="#15803d">(3) Grana</text>
+                    <text x="148" y="102" font-size="9" font-weight="bold" fill="#0369a1">(4) Xoang thylakoid</text>
+                    <text x="180" y="120" font-size="9" font-weight="bold" fill="#475569">(5) Stroma</text>
+                </svg>`,
+                exp: "Chọn D. Theo hình cấu trúc chuẩn của lục lạp trong giáo trình Sinh học tế bào: (1) Màng ngoài; (2) Túi dẹt Thylakoid; (3) Chồng túi Grana; (4) Xoang thylakoid bên trong; (5) Chất nền Stroma; (6) Màng trong."
+            },
+            {
+                id: "3-39", exam: 3, num: 39,
+                q: "Đột biến cấu trúc nhiễm sắc thể là:",
+                options: [
+                    "Những biến đổi liên quan đến những đoạn khác nhau trên nhiễm sắc thể",
+                    "Những biến đổi về thành phần base của ADN làm biến đổi cấu trúc và chức năng của gen",
+                    "Những thay đổi số lượng của cả bộ nhiễm sắc thể",
+                    "Những thay đổi số lượng ở các đôi nhiễm sắc thể riêng rẽ"
+                ],
+                ans: 0,
+                exp: "Chọn A. Đột biến cấu trúc NST là những biến đổi trong cấu trúc của NST làm sắp xếp lại các khối gen hoặc làm thay đổi hình dạng, cấu trúc NST (gồm mất đoạn, lặp đoạn, đảo đoạn và chuyển đoạn)."
+            },
+            {
+                id: "3-40", exam: 3, num: 40,
+                q: "Chú thích (3) trong hình sau đây là gì? (Theo sơ đồ cấu trúc nhân và hệ thống mạng lưới nội chất hạt bao quanh nhân)",
+                options: [
+                    "Lỗ màng nhân",
+                    "Các ribosome đính trên mạng lưới nội chất",
+                    "Các ribosome đính trên màng nhân",
+                    "Màng của mạng lưới nội chất hạt"
+                ],
+                ans: 1,
+                svg: `<svg viewBox="0 0 260 140" class="w-64 h-36">
+                    <path d="M 30 120 A 70 70 0 0 1 130 35" fill="none" stroke="#64748b" stroke-width="5" stroke-dasharray="18,6"/>
+                    <text x="55" y="100" font-size="11" font-weight="bold" fill="#334155">Nhân tế bào</text>
+                    <path d="M 130 35 Q 160 35 160 55 Q 160 70 135 70 Q 175 70 175 90 Q 175 110 130 110" fill="none" stroke="#0284c7" stroke-width="4"/>
+                    <circle cx="145" cy="34" r="3" fill="#dc2626"/>
+                    <circle cx="163" cy="52" r="3" fill="#dc2626"/>
+                    <circle cx="152" cy="68" r="3" fill="#dc2626"/>
+                    <circle cx="178" cy="88" r="3" fill="#dc2626"/>
+                    <circle cx="155" cy="112" r="3" fill="#dc2626"/>
+                    <text x="168" y="45" font-size="9" font-weight="bold" fill="#dc2626">← (3) Các ribosome</text>
+                    <text x="172" y="56" font-size="9" font-weight="bold" fill="#dc2626">đính trên LNC</text>
+                </svg>`,
+                exp: "Chọn B. Trong sơ đồ chuẩn mô tả nhân và mạng lưới nội chất hạt (RER): (1) Màng nhân; (2) Lỗ màng nhân; (3) Các hạt nhỏ đậm màu đính dày đặc trên bề mặt ngoài của ống dẹt chính là các ribosome đính trên mạng lưới nội chất."
+            },
+            {
+                id: "3-41", exam: 3, num: 41,
+                q: "Bằng chứng phôi sinh học có ý nghĩa chính là:",
+                options: [
+                    "Cung cấp bằng chứng về cơ quan tương đồng và tương tự của sinh vật",
+                    "Cung cấp bằng chứng về sự tồn tại và diệt vong của sinh vật",
+                    "Cung cấp bằng chứng xác nhận và phỏng đoán sự tiến hoá",
+                    "Cung cấp bằng chứng về sự thoái hoá của các cơ quan thoái hoá"
+                ],
+                ans: 2,
+                exp: "Chọn C. Sự giống nhau trong quá trình phát triển phôi của các loài động vật có xương sống là bằng chứng gián tiếp xác nhận nguồn gốc chung và giúp phỏng đoán mối quan hệ họ hàng tiến hóa giữa các loài."
+            },
+            {
+                id: "3-42", exam: 3, num: 42,
+                q: "Ý nghĩa của quá trình tổng hợp ARN là:",
+                options: [
+                    "Truyền nguyên liệu cho tế bào con trong quá trình phân bào",
+                    "Truyền thông tin di truyền từ mạch gốc của gen sang ARN",
+                    "Tạo nguyên liệu để xây dựng tế bào",
+                    "Tạo tính đa dạng ở sinh vật"
+                ],
+                ans: 1,
+                exp: "Chọn B. Quá trình tổng hợp ARN (phiên mã) có ý nghĩa truyền đạt thông tin di truyền mã hóa trên mạch gốc của gen (ADN) sang phân tử mARN để làm khuôn tổng hợp protein."
+            },
+            {
+                id: "3-43", exam: 3, num: 43,
+                q: "Bào quan chính thực hiện chức năng hô hấp là:",
+                options: ["Ty thể", "Không bào", "Mạng lưới nội chất", "Lục lạp"],
+                ans: 0,
+                exp: "Chọn A. Ty thể là bào quan chủ yếu thực hiện hô hấp tế bào hiếu khí, chuyển hóa năng lượng trong hợp chất hữu cơ thành năng lượng ATP."
+            },
+            {
+                id: "3-44", exam: 3, num: 44,
+                q: "Bằng chứng quan trọng có sức thuyết phục nhất cho thấy tinh tinh có quan hệ gần gũi nhất với người là:",
+                options: [
+                    "Sự giống nhau về biểu lộ tình cảm",
+                    "Sự giống nhau về thời gian mang thai, đẻ con, nuôi con bằng sữa",
+                    "Sự giống nhau về ADN của tinh tinh và ADN của người",
+                    "Khả năng chế tạo sử dụng công cụ lao động"
+                ],
+                ans: 2,
+                exp: "Chọn C. Bằng chứng sinh học phân tử (trình tự axit amin và trình tự nucleotit trên ADN của tinh tinh giống người tới hơn 98%) là bằng chứng khách quan, chính xác và có sức thuyết phục cao nhất."
+            },
+            {
+                id: "3-45", exam: 3, num: 45,
+                q: "Hoạt động nào sau đây không phải của lysosome?",
+                options: [
+                    "Tống hợp các chất tiết",
+                    "Phân hủy tế bào bị tổn thương",
+                    "Phân hủy tế bào già",
+                    "Phân hủy thức ăn do enzyme thủy phân"
+                ],
+                ans: 0,
+                exp: "Chọn A. Tổng hợp và đóng gói các chất tiết là chức năng của lưới nội chất và bộ máy Golgi. Lysosome chuyên thực hiện tiêu hóa nội bào, phân hủy thức ăn, bào quan/tế bào già và tổn thương."
+            },
+            {
+                id: "3-46", exam: 3, num: 46,
+                q: "Hiện tượng không phải là biểu hiện của thích nghi kiểu hình là:",
+                options: [
+                    "Sự thay đổi màu da theo nền môi trường của tắc kè hoa",
+                    "Một số cây rụng lá vào mùa hè",
+                    "Cáo Bắc cực có bộ lông trắng về mùa đông",
+                    "Con bọ que có thân và các chi giống cái que"
+                ],
+                ans: 3,
+                exp: "Chọn D. Tắc kè đổi màu, cây rụng lá theo mùa, cáo đổi màu lông theo mùa là thường biến (thích nghi kiểu hình). Còn bọ que có hình dạng giống cành cây khô là đặc điểm di truyền bền vững (thích nghi kiểu gen)."
+            },
+            {
+                id: "3-47", exam: 3, num: 47,
+                q: "Ví dụ nào dưới đây liên quan đến sự giới hạn sinh trưởng của sinh vật?",
+                options: [
+                    "Lợn ỉ chỉ đạt khoảng 50 – 70 kg thì ngừng lại",
+                    "Giai đoạn đầu lợn ỉ lớn nhanh, nhưng đến khi đạt kích thước 50 – 70 kg thì chậm lại",
+                    "Giai đoạn đầu lợn ỉ lớn nhanh, nhưng sau đó thì chậm lại",
+                    "Lợn ỉ chỉ đạt khoảng 50 – 70 kg thì tăng trưởng chậm lại"
+                ],
+                ans: 0,
+                exp: "Chọn A. Giới hạn sinh trưởng thể hiện ở việc sinh vật chỉ lớn lên tới một kích thước/khối lượng tối đa đặc trưng cho giống/loài rồi ngừng lại (ví dụ lợn ỉ đạt 50 – 70 kg thì ngừng tăng trưởng)."
+            },
+            {
+                id: "3-48", exam: 3, num: 48,
+                q: "Nhân tố chính quy định chiều hướng và tốc độ biến đổi của các giống vật nuôi, cây trồng là:",
+                options: ["Chọn lọc tự nhiên", "Chọn lọc kiên định", "Chọn lọc nhân tạo", "Chọn lọc vận động"],
+                ans: 2,
+                exp: "Chọn C. Chọn lọc nhân tạo do con người thực hiện giữ vai trò quyết định chiều hướng và tốc độ biến đổi các giống vật nuôi, cây trồng."
+            },
+            {
+                id: "3-49", exam: 3, num: 49,
+                q: "Cơ quan tương tự là các cơ quan:",
+                options: [
+                    "Có cùng nguồn gốc, nằm ở những vị trí tương ứng trên cơ thể",
+                    "Có nguồn gốc khác nhau, có kiểu cấu tạo giống nhau, cùng thực hiện một chức năng",
+                    "Có cấu trúc khác nhau nhưng thực hiện chức năng giống nhau và tương tự nhau ở các loài khác nhau",
+                    "Có cấu trúc giống nhau, thực hiện chức năng giống nhau ở cùng loài"
+                ],
+                ans: 2,
+                exp: "Chọn C. Cơ quan tương tự là những cơ quan có nguồn gốc phôi sinh và cấu tạo giải phẫu khác nhau nhưng thực hiện chức năng giống nhau nên có hình thái ngoài tương tự nhau (ví dụ: cánh côn trùng và cánh chim)."
+            },
+            {
+                id: "3-50", exam: 3, num: 50,
+                q: "Năng lượng của ATP tích lũy ở:",
+                options: [
+                    "Liên kết cao năng",
+                    "Liên kết thường",
+                    "Liên kết cao năng, liên kết thường",
+                    "Cả 3 nhóm phosphat"
+                ],
+                ans: 0,
+                exp: "Chọn A. Phân tử ATP tích lũy năng lượng chủ yếu tại hai liên kết cao năng (liên kết anhidrit photphoric, kí hiệu ~) giữa hai nhóm photphat ngoài cùng; mỗi liên kết cao năng khi bị phá vỡ giải phóng khoảng 7,3 kcal/mol."
+            }
+        ];
+
+        // ============================================================================
+        // DỮ LIỆU LÝ THUYẾT TRỌNG TÂM (7 CHUYÊN ĐỀ PHỦ KÍN 150 CÂU HỎI)
+        // ============================================================================
+        const THEORY_TOPICS = [
+            {
+                id: "topic-1",
+                badge: "Chuyên đề 1",
+                title: "Cấp độ tổ chức sống & Đặc trưng cơ bản của sự sống",
+                practiceKeyword: "tổ chức sự sống",
+                color: "emerald",
+                summary: "Nắm vững trật tự các cấp độ tổ chức cơ thể đa bào, các dấu hiệu độc đáo chỉ có ở cơ thể sống, cơ sở vật chất của sự sống và lịch sử phân loại sinh giới.",
+                blocks: [
+                    {
+                        heading: "1. Trật tự tổ chức sự sống (từ đơn giản đến phức tạp)",
+                        items: [
+                            "<strong>Trình tự chuẩn:</strong> <span class='px-2 py-0.5 bg-emerald-100 text-emerald-900 rounded font-semibold'>Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể</span>.",
+                            "<strong>Mối quan hệ:</strong> Tế bào là đơn vị cấu trúc và chức năng cơ bản nhất của mọi cơ thể sống; nhiều tế bào chuyên hóa giống nhau hợp thành mô; các mô phối hợp tạo thành cơ quan; các cơ quan liên kết thành hệ cơ quan."
+                        ]
+                    },
+                    {
+                        heading: "2. Dấu hiệu đặc trưng của sự sống & Cơ sở vật chất",
+                        items: [
+                            "<strong>Dấu hiệu độc đáo chỉ có ở cơ thể sống:</strong> Trao đổi chất theo phương thức <em>đồng hóa – dị hóa</em> (ví dụ: 50% phân tử protein trong tế bào người được đổi mới trong 180 ngày) và khả năng <em>tự sinh sản</em> tạo thế hệ mới mang đặc điểm di truyền của loài.",
+                            "<strong>Các đặc trưng phối hợp:</strong> Sinh trưởng, phát triển, sinh sản, di truyền, cảm ứng và vận động.",
+                            "<strong>Cơ sở vật chất chủ yếu của sự sống:</strong> Hai đại phân tử sinh học cốt lõi là <strong>Axit Nucleic</strong> (lưu giữ, truyền đạt thông tin di truyền) và <strong>Protein</strong> (cấu trúc và xúc tác phản ứng sinh hóa).",
+                            "<strong>Lịch sử phân loại sinh giới:</strong> Khởi đầu thế giới hữu cơ chỉ được tách thành <strong>2 giới</strong> là <em>Giới Thực vật</em> và <em>Giới Động vật</em>."
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "topic-2",
+                badge: "Chuyên đề 2",
+                title: "Sinh học Tế bào (Nhân sơ vs Nhân chuẩn, Màng & Bào quan)",
+                practiceKeyword: "Ribosome",
+                color: "sky",
+                summary: "Phân biệt tế bào tiền nhân và nhân chuẩn, cấu trúc khảm động của màng sinh chất, cơ chế vận chuyển qua màng và chức năng chuyên biệt của từng bào quan.",
+                blocks: [
+                    {
+                        heading: "1. So sánh Tế bào Tiền nhân (Prokaryota) & Nhân chuẩn (Eukaryota)",
+                        table: {
+                            headers: ["Đặc điểm", "Tế bào Tiền nhân (Vi khuẩn)", "Tế bào Nhân chuẩn (ĐV, TV, Nấm)"],
+                            rows: [
+                                ["Vật chất di truyền & Nhân", "ADN trần dạng vòng không kết hợp protein histon; <strong>chưa có màng nhân</strong> bao quanh.", "ADN mạch thẳng liên kết chặt với <strong>protein histon</strong> tạo NST; có màng nhân kép và hạch nhân."],
+                                ["Hằng số lắng Ribosome", "<strong>70S</strong> (gồm tiểu phần lớn <strong>50S</strong> và tiểu phần bé <strong>30S</strong>).", "<strong>80S</strong> (gồm tiểu phần lớn <strong>60S</strong> và tiểu phần bé <strong>40S</strong>)."],
+                                ["Hệ thống bào quan", "Không có hệ thống nội màng và các bào quan có màng bao bọc.", "Có hệ thống nội màng và đầy đủ các bào quan có màng đơn hoặc màng kép."]
+                            ]
+                        },
+                        items: [
+                            "<em>Lưu ý:</em> Sự khác nhau về hằng số lắng 70S và 80S do <strong>số lượng phân tử rARN và số lượng phân tử protein</strong> quy định."
+                        ]
+                    },
+                    {
+                        heading: "2. Cấu trúc & Tính chất Màng sinh chất, Vận chuyển qua màng",
+                        items: [
+                            "<strong>Cấu trúc:</strong> Lớp kép phospholipid được giữ ổn định nhờ <strong>liên kết kỵ nước</strong> giữa các đuôi axit béo. Ở tế bào động vật có thêm phân tử <strong>Cholesterol</strong> xen kẽ làm tăng độ ổn định của màng.",
+                            "<strong>Đặc tính của màng:</strong> Tính linh hoạt, tính tự khép kín và tính bất đối xứng (<em>không có</em> 'tính bảo thủ').",
+                            "<strong>Chức năng màng:</strong> Vận chuyển các chất, thu nhận thông tin, bảo vệ tế bào (<em>Lưu ý:</em> Duy trì hình dạng và neo giữ bào quan là chức năng của <strong>khung xương tế bào: vi sợi và vi ống</strong>).",
+                            "<strong>Vận chuyển thụ động:</strong> Khuếch tán xuôi chiều gradient nồng độ, không tốn ATP (ví dụ: vận chuyển khí CO₂ qua màng tế bào phổi). <strong>Sự thẩm thấu</strong> là sự khuếch tán của các phân tử <strong>nước</strong> qua màng.",
+                            "<strong>Vận chuyển chủ động (tích cực):</strong> Ngược chiều gradient nồng độ, cần bơm protein và <strong>tiêu tốn năng lượng ATP</strong>. Hấp thụ chất dinh dưỡng qua lông ruột vào máu diễn ra theo <strong>cả vận chuyển thụ động và vận chuyển chủ động</strong>."
+                        ]
+                    },
+                    {
+                        heading: "3. Hệ thống bào quan trong tế bào nhân chuẩn",
+                        items: [
+                            "<strong>Nhân tế bào:</strong> Ở gian kỳ, cấu trúc quan sát rõ dưới kính hiển vi quang học là <strong>Hạch nhân</strong>.",
+                            "<strong>Lưới nội chất hạt (RER):</strong> Đính nhiều ribosome (chứa rARN) → tổng hợp protein. <strong>Lưới nội chất trơn (SER):</strong> <em>Không chứa nucleic acid</em> → tổng hợp lipit, chuyển hóa đường, khử độc.",
+                            "<strong>Bộ máy Golgi:</strong> Tiếp nhận sản phẩm từ LNC hạt tại mặt nhập (<strong>cis-Golgi</strong>), biến đổi và vận chuyển theo chiều <strong>từ cis đến trans</strong> rồi đóng gói vào túi chế tiết.",
+                            "<strong>Lysosome:</strong> Bao bọc bởi <strong>1 lớp màng</strong> (màng đơn), chứa enzyme thủy phân → tiêu hóa thức ăn, phân hủy bào quan già, tế bào tổn thương và chất lạ (<em>không</em> tổng hợp chất tiết).",
+                            "<strong>Nhóm bào quan giải độc:</strong> <strong>Lysosome, Peroxisome, Mạng lưới nội chất trơn và Bộ máy Golgi</strong>.",
+                            "<strong>Ty thể:</strong> Màng kép, thực hiện hô hấp tạo ATP. Tế bào cần năng lượng cao (cơ tim, gan...) chứa rất nhiều ty thể.",
+                            "<strong>Lục lạp:</strong> Màng kép; gồm <strong>(1) Màng ngoài, (2) Thylakoid, (3) Grana (chồng túi), (4) Xoang thylakoid, (5) Chất nền Stroma, (6) Màng trong</strong>.",
+                            "<strong>Không bào & Tế bào thực vật:</strong> Tế bào thực vật có hệ thống không bào trung tâm rất phát triển, có thành cellulose và lục lạp."
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "topic-3",
+                badge: "Chuyên đề 3",
+                title: "Chuyển hóa Vật chất & Năng lượng (ATP, Quang hợp, Hô hấp)",
+                practiceKeyword: "hô hấp",
+                color: "amber",
+                summary: "Cơ chế tích lũy năng lượng trong ATP, hai pha của quang hợp ở thực vật C3 - C4 và diễn biến 3 giai đoạn của hô hấp tế bào.",
+                blocks: [
+                    {
+                        heading: "1. Năng lượng sinh học & Phân tử ATP",
+                        items: [
+                            "<strong>Phân loại năng lượng:</strong> Dựa theo trạng thái tồn tại gồm <strong>Động năng và Thế năng</strong>. Năng lượng tích lũy trong liên kết hóa học của chất hữu cơ gọi là <strong>Hóa năng</strong>.",
+                            "<strong>Cấu tạo phân tử ATP:</strong> Gồm bazơ nitơ Adenine, đường 5 cacbon <strong>Ribose</strong> và 3 nhóm phosphat. Năng lượng của ATP tích lũy chủ yếu ở <strong>các liên kết cao năng</strong> giữa hai nhóm phosphat ngoài cùng."
+                        ]
+                    },
+                    {
+                        heading: "2. Quang hợp ở Thực vật",
+                        table: {
+                            headers: ["Tiêu chí", "Pha sáng", "Pha tối (Chu trình Calvin)"],
+                            rows: [
+                                ["Vị trí diễn ra", "Tại màng <strong>Thylakoid</strong> của lục lạp.", "Tại chất nền <strong>Stroma</strong> của lục lạp."],
+                                ["Sản phẩm tạo thành", "<strong>ATP, NADPH và khí O₂</strong>.", "Hợp chất hữu cơ (Glucozo), ADP, NADP⁺."]
+                            ]
+                        },
+                        items: [
+                            "<strong>Thực vật C3:</strong> Lúa, khoai, sắn, đậu... (sản phẩm đầu tiên là APG - 3C).",
+                            "<strong>Thực vật C4:</strong> Mía, ngô, rau dền, kê... Sản phẩm cố định CO₂ đầu tiên của chu trình C4 là <strong>AOA (acid oxaloacetic - 4C)</strong>."
+                        ]
+                    },
+                    {
+                        heading: "3. Hô hấp tế bào & Lên men",
+                        items: [
+                            "<strong>Khái niệm:</strong> Oxy hóa các hợp chất hữu cơ thành CO₂ và H₂O, đồng thời giải phóng năng lượng (tích lũy trong ATP) cho hoạt động của cơ thể.",
+                            "<strong>Trình tự 3 giai đoạn hô hấp hiếu khí:</strong> <span class='px-2 py-0.5 bg-amber-100 text-amber-900 rounded font-semibold'>1. Đường phân → 2. Chu trình Krebs → 3. Chuỗi chuyền electron hô hấp</span>.",
+                            "<strong>Vị trí & Sản phẩm từng giai đoạn:</strong> (1) <em>Đường phân</em> diễn ra ở <strong>tế bào chất</strong> (là giai đoạn chung của cả lên men và hô hấp hiếu khí); (2) Acid pyruvic bị oxy hóa thành <strong>Acetyl-CoA</strong> rồi đi vào <em>Chu trình Krebs</em> trong chất nền <strong>ty thể</strong>; (3) <em>Chuỗi chuyền điện tử</em> trên màng trong ty thể tạo nhiều ATP nhất và tạo ra <strong>nước (H₂O)</strong>."
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "topic-4",
+                badge: "Chuyên đề 4",
+                title: "Chu kỳ Tế bào & Quá trình Phân bào",
+                practiceKeyword: "chu kỳ tế bào",
+                color: "purple",
+                summary: "Trình tự các pha trong chu kỳ tế bào, vai trò quyết định thời gian của pha G1 và diễn biến các kỳ của nguyên phân.",
+                blocks: [
+                    {
+                        heading: "1. Chu kỳ tế bào",
+                        items: [
+                            "<strong>Trình tự chuẩn:</strong> <span class='px-2 py-0.5 bg-purple-100 text-purple-900 rounded font-semibold'>(1) G1 → (2) S → (3) G2 → (4) M</span> (trong đó G1, S, G2 thuộc kỳ trung gian/gian kỳ; M là pha phân bào).",
+                            "<strong>Thời gian chu kỳ tế bào:</strong> Phụ thuộc chủ yếu vào <strong>pha G1</strong>. Trong cơ thể người, <strong>tế bào thần kinh</strong> trưởng thành có pha G1 kéo dài nhất (gần như suốt đời không phân chia - pha G0)."
+                        ]
+                    },
+                    {
+                        heading: "2. Diễn biến Nguyên phân (Phân bào nguyên nhiễm)",
+                        items: [
+                            "<strong>Kỳ đầu:</strong> NST kép bắt đầu đóng xoắn, co ngắn; màng nhân và hạch nhân tiêu biến; thoi phân bào hình thành.",
+                            "<strong>Kỳ giữa:</strong> NST kép đóng xoắn cực đại và xếp thành 1 hàng trên mặt phẳng xích đạo của thoi phân bào.",
+                            "<strong>Kỳ sau:</strong> Các nhiễm sắc tử chị em tách nhau ở tâm động và di chuyển về hai cực tế bào.",
+                            "<strong>Kỳ cuối:</strong> NST tháo xoắn, màng nhân tái lập, phân chia tế bào chất tạo 2 tế bào con có bộ NST giống hệt tế bào mẹ."
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "topic-5",
+                badge: "Chuyên đề 5",
+                title: "Sinh học Cơ thể: Sinh trưởng, Phát triển & Sinh sản",
+                practiceKeyword: "sinh trưởng",
+                color: "teal",
+                summary: "Quy luật sinh trưởng - phát triển ở thực vật và động vật, xen kẽ thế hệ bào tử thể - giao tử thể, thụ tinh kép và các hình thức sinh sản vô tính.",
+                blocks: [
+                    {
+                        heading: "1. Sinh trưởng & Phát triển ở Sinh vật",
+                        items: [
+                            "<strong>Sinh trưởng:</strong> Sự tăng lên về kích thước và khối lượng của cơ thể sinh vật trong vòng đời cá thể. Cơ chế ở nhân sơ là <em>sự phân chia tế bào</em>; ở nhân chuẩn đa bào là <em>kết hợp giữa phân bào và phân hóa tế bào</em>.",
+                            "<strong>Phát triển:</strong> Sự biến đổi toàn diện về cả khối lượng, kích thước, hình thái và chức năng sinh lý của cơ thể.",
+                            "<strong>Mối quan hệ:</strong> Sinh trưởng là điều kiện cho phát triển, ngược lại phát triển làm thay đổi tốc độ sinh trưởng.",
+                            "<strong>Giới hạn sinh trưởng:</strong> Sinh trưởng tới một giới hạn xác định tùy thuộc từng loài thì dừng lại (ví dụ: lợn ỉ chỉ đạt khoảng 50 – 70 kg thì ngừng lại). Ở thực vật, tốc độ sinh trưởng không tăng dần mãi theo độ tuổi mà giảm dần khi cây già.",
+                            "<strong>Vòng đời sâu bọ (biến thái hoàn toàn):</strong> <span class='px-2 py-0.5 bg-teal-100 text-teal-900 rounded font-semibold'>Trứng → Sâu non → Nhộng → Sâu trưởng thành</span>."
+                        ]
+                    },
+                    {
+                        heading: "2. Xen kẽ thế hệ & Sinh sản ở Thực vật",
+                        items: [
+                            "<strong>Bộ nhiễm sắc thể:</strong> Giai đoạn <strong>Bào tử thể</strong> có bộ NST lưỡng bội (<strong>2n</strong>); giai đoạn <strong>Giao tử thể</strong> có bộ NST đơn bội (<strong>1n</strong>).",
+                            "<strong>Ngành Rêu:</strong> Giai đoạn <strong>thể giao tử chiếm ưu thế</strong> (cơ thể trưởng thành có cấu tạo đơn giản dạng tản phân hóa thành thân, lá và rễ giả đơn hoặc đa bào, sống độc lập lâu dài).",
+                            "<strong>Ngành Dương xỉ & Hầu hết thực vật:</strong> Giai đoạn <strong>thể bào tử chiếm ưu thế</strong>. Túi bào tử dương xỉ nằm ở <strong>mặt dưới của lá</strong>, chứa các <strong>bào tử đơn bội (n)</strong>.",
+                            "<strong>Cây Hạt kín:</strong> Thể giao tử cái (túi phôi) chứa <strong>8 nhân đơn bội</strong>. <strong>Thụ tinh kép:</strong> 2 tinh tử (n) thụ tinh với 1 giao tử cái/trứng (n) tạo hợp tử (2n) và 1 nhân thứ cấp (2n) tạo nội nhũ (3n)."
+                        ]
+                    },
+                    {
+                        heading: "3. Sinh sản vô tính, Sinh sản sinh dưỡng & Trinh sản",
+                        items: [
+                            "<strong>Sinh sản:</strong> Sự sản sinh ra các cá thể mới đảm bảo sự phát triển liên tục của loài. <strong>Sinh sản vô tính:</strong> Không có sự kết hợp giao tử đực và cái, con sinh ra giống nhau và giống mẹ.",
+                            "<strong>Sinh sản sinh dưỡng:</strong> Ở thực vật, cơ thể mới hình thành từ <strong>thân, rễ, lá của cơ thể mẹ</strong> (kể cả phương pháp <em>nuôi cấy mô</em>). Ở động vật chỉ gặp ở <strong>động vật bậc thấp</strong> (ví dụ: giun, đỉa bị đứt đôi tái sinh thành 2 cá thể mới; còn đuôi thằn lằn hay càng cua mọc lại chỉ là tái sinh bộ phận).",
+                            "<strong>Trinh sản:</strong> Trứng không được thụ tinh phát triển thành con đực đơn bội (n), trứng thụ tinh phát triển thành con cái lưỡng bội (2n). Gặp ở <strong>mối, ong, kiến</strong> (và một số loài nhện, thạch sùng)."
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "topic-6",
+                badge: "Chuyên đề 6",
+                title: "Di truyền học & Biến dị (Phân tử, Tế bào & Quần thể)",
+                practiceKeyword: "ADN",
+                color: "indigo",
+                summary: "Cơ chế di truyền cấp độ phân tử, các quy luật biến dị và công thức giải nhanh bài tập cân bằng di truyền quần thể Hardy - Weinberg.",
+                blocks: [
+                    {
+                        heading: "1. Di truyền học Phân tử",
+                        items: [
+                            "<strong>Vật chất di truyền & Đơn phân:</strong> Trong tế bào, vật chất di truyền là <strong>ADN</strong>. Mỗi đơn phân nucleotide gồm 3 thành phần: <strong>Phosphoric acid, đường Pentose (5C) và Base nitric</strong>. Đường của ARN là <em>Ribose</em>, đường của ADN là <em>Deoxyribose</em> (khác nhau số nguyên tử oxy).",
+                            "<strong>Nhân đôi ADN:</strong> Diễn ra theo <strong>nguyên tắc bán bảo toàn</strong> (ADN con giữ lại một nửa nguyên liệu - 1 mạch của ADN mẹ). Ở sinh vật nhân chuẩn, ADN dạng thẳng có <strong>nhiều điểm khởi đầu tái bản tạo nhiều đơn vị sao chép</strong>.",
+                            "<strong>Biểu hiện thông tin di truyền:</strong> <span class='px-2 py-0.5 bg-indigo-100 text-indigo-900 rounded font-semibold'>ADN → (phiên mã) → mARN → (dịch mã) → Polypeptide</span>. Tín hiệu kết thúc dịch mã là khi trên mARN xuất hiện một trong 3 codon <strong>UAA, UAG, UGA</strong> ở vị trí A của ribosome."
+                        ]
+                    },
+                    {
+                        heading: "2. Biến dị & Mức phản ứng",
+                        items: [
+                            "<strong>Biến dị tái tổ hợp:</strong> Những tổ hợp gen mới tạo ra do gen <em>phân ly độc lập và tổ hợp tự do</em> hoặc trao đổi chéo.",
+                            "<strong>Đột biến:</strong> <em>Đột biến gen</em> là biến đổi thành phần base của ADN làm thay đổi cấu trúc, chức năng gen. <em>Đột biến cấu trúc NST</em> là biến đổi liên quan đến các đoạn trên NST.",
+                            "<strong>Thường biến & Mức phản ứng:</strong> Thường biến là biến đổi kiểu hình không làm thay đổi kiểu gen (không di truyền). <strong>Mức phản ứng</strong> là <em>giới hạn thường biến</em> của một kiểu gen trước các điều kiện môi trường khác nhau."
+                        ]
+                    },
+                    {
+                        heading: "3. Di truyền Quần thể & Định luật Hardy - Weinberg",
+                        items: [
+                            "<strong>Nội dung định luật:</strong> Trong quần thể ngẫu phối lớn ở điều kiện xác định (không đột biến, không CLTN, không di nhập gen), tần số alen và tần số kiểu gen duy trì không đổi qua các thế hệ.",
+                            "<strong>Công thức tính tần số alen từ cấu trúc <span class='font-mono'>d AA : h Aa : r aa</span>:</strong><br><code class='inline-block mt-1 px-2.5 py-1 bg-slate-800 text-emerald-300 rounded-lg text-xs sm:text-sm'>p(A) = d + h/2 &nbsp;|&nbsp; q(a) = r + h/2 = 1 - p</code>",
+                            "<strong>Cấu trúc di truyền khi quần thể cân bằng:</strong><br><code class='inline-block mt-1 px-2.5 py-1 bg-slate-800 text-amber-300 rounded-lg text-xs sm:text-sm'>p² AA : 2pq Aa : q² aa = 1</code> &nbsp;(Nếu biết tỉ lệ lặn <span class='font-mono'>aa = q² ⇒ q = √aa</span>)."
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "topic-7",
+                badge: "Chuyên đề 7",
+                title: "Tiến hóa & Nguồn gốc Sự sống",
+                practiceKeyword: "tiến hoá",
+                color: "rose",
+                summary: "Các bằng chứng tiến hóa, học thuyết Lamarck - Darwin - Tiến hóa hiện đại, các con đường hình thành loài, đặc điểm thích nghi và các giai đoạn phát sinh sự sống.",
+                blocks: [
+                    {
+                        heading: "1. Bằng chứng Tiến hóa",
+                        items: [
+                            "<strong>Hóa thạch:</strong> Di tích sinh vật để lại trong các địa tầng — là 'bộ sưu tập khổng lồ' bằng chứng trực tiếp về tiến hóa.",
+                            "<strong>Cơ quan tương đồng:</strong> Bắt nguồn từ một cơ quan tổ tiên, có thể thực hiện chức năng khác nhau (phản ánh tiến hóa phân ly).",
+                            "<strong>Cơ quan tương tự:</strong> Nguồn gốc và cấu tạo khác nhau nhưng thực hiện chức năng giống nhau nên hình thái tương tự nhau (cánh chim và cánh côn trùng).",
+                            "<strong>Cơ quan thoái hóa:</strong> Di tích cơ quan xưa kia phát triển ở tổ tiên nay không còn chức năng (ví dụ: <strong>xương cụt ở người</strong>).",
+                            "<strong>Bằng chứng phôi sinh học & Sinh học phân tử:</strong> Phôi sinh học giúp xác nhận và phỏng đoán quan hệ tiến hóa. <strong>Sự giống nhau về trình tự ADN giữa tinh tinh và người</strong> là bằng chứng thuyết phục nhất cho quan hệ họ hàng gần gũi."
+                        ]
+                    },
+                    {
+                        heading: "2. Các Học thuyết Tiến hóa & Nhân tố Tiến hóa",
+                        items: [
+                            "<strong>Học thuyết Lamarck:</strong> Nguyên nhân tiến hóa do <em>ngoại cảnh thay đổi và tập quán hoạt động</em> của động vật. Đóng góp đúng đắn: khẳng định tiến hóa là sự phát triển mang tính kế thừa lịch sử.",
+                            "<strong>Học thuyết Darwin:</strong> Biến dị gồm <em>biến dị cá thể</em> (nguyên liệu chính) và <em>biến dị xác định</em>. Động lực chọn lọc tự nhiên là <strong>đấu tranh sinh tồn</strong>; động lực chọn lọc nhân tạo là <strong>nhu cầu thị hiếu của con người</strong> (quy định chiều hướng, tốc độ biến đổi vật nuôi, cây trồng). Hạn chế: <em>chưa giải thích được cơ chế di truyền và biến dị</em>.",
+                            "<strong>Tiến hóa hiện đại:</strong> <em>Tiến hóa nhỏ</em> kết quả là <strong>hình thành loài mới</strong>. Chọn lọc tự nhiên tác động quan trọng nhất ở cấp độ <strong>cá thể và quần thể</strong>.",
+                            "<strong>Các nhân tố tiến hóa:</strong> <em>Đột biến</em> làm thay đổi tần số alen và thành phần kiểu gen; <em>Di nhập gen (dòng gen)</em> là sự trao đổi cá thể hoặc giao tử giữa các quần thể."
+                        ]
+                    },
+                    {
+                        heading: "3. Loài, Nòi & Các đặc điểm Thích nghi",
+                        items: [
+                            "<strong>Tiêu chuẩn phân biệt loài:</strong> Đối với loài giao phối, <strong>tiêu chuẩn di truyền</strong> (cách li sinh sản) là chủ yếu nhất. Ngoài ra còn tiêu chuẩn <em>hình thái</em> (phân biệt sáo mỏ vàng, sáo nâu, rau dền gai/cơm), <em>địa lí – sinh thái</em>, <em>sinh lí – hóa sinh</em>.",
+                            "<strong>Phân biệt 3 loại Nòi:</strong> <em>Nòi địa lí</em> (phân bố khu vực địa lí xác định), <em>Nòi sinh thái</em> (thích nghi điều kiện sinh thái xác định - ví dụ 2 loài Mao lương ở bãi cỏ ẩm và bờ ao), <em>Nòi sinh học</em> (kí sinh trên vật chủ hoặc bộ phận xác định của vật chủ).",
+                            "<strong>Thích nghi kiểu hình vs Thích nghi kiểu gen:</strong> Thích nghi kiểu hình là thường biến (tắc kè đổi màu, cáo Bắc cực đổi màu lông mùa đông, cây rụng lá mùa hè). Thích nghi kiểu gen di truyền được (bọ que giống cái que, bọ lá giống lá cây, quần thể kháng DDT phát triển tốt trong môi trường có DDT).",
+                            "<strong>Màu sắc tự vệ ở sâu bọ:</strong> Biểu hiện phổ biến bởi <strong>màu sắc ngụy trang và màu sắc bắt chước</strong>. Ví dụ <strong>bướm sâu đo bạch dương (Biston betularia)</strong> hóa đen ở vùng công nghiệp Anh là do <em>xuất hiện đột biến gen trội đa hiệu vừa chi phối màu đen vừa tăng sức sống</em> kết hợp chọn lọc tự nhiên."
+                        ]
+                    },
+                    {
+                        heading: "4. Nguồn gốc Sự sống trên Trái Đất",
+                        items: [
+                            "<strong>Tiến hóa hóa học:</strong> Dưới tác dụng của <strong>các nguồn năng lượng tự nhiên</strong>, từ chất vô cơ hình thành nên các hợp chất hữu cơ đơn giản đầu tiên (<strong>Cacbonhydrat</strong>, axit amin, nucleotit...) trong <strong>nước đại dương nguyên thủy</strong>.",
+                            "<strong>Tiến hóa tiền sinh học:</strong> Bước tiến bộ quan trọng nhất giúp các dạng sống sinh ra các dạng giống chúng là <strong>sự xuất hiện cơ chế tự sao chép</strong>."
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // ============================================================================
+        // TRẠNG THÁI ỨNG DỤNG (STATE)
+        // ============================================================================
+        let state = {
+            activeTab: 'quiz',    // 'quiz' | 'theory'
+            theoryTopic: 'all',   // 'all' | 'topic-1' ... 'topic-7'
+            theorySearch: '',
+            exam: 'all',          // 'all' | '1' | '2' | '3'
+            mode: 'practice',     // 'practice' | 'exam'
+            filter: 'all',        // 'all' | 'unanswered' | 'wrong' | 'correct'
+            search: '',
+            currentIndex: 0,      // index trong danh sách filteredQuestions
+            userAnswers: {},      // { [questionId]: optionIndex }
+            examSubmitted: false, // trạng thái đã nộp bài ở chế độ Thi thử
+            showExplanation: false
+        };
+
+        const LETTERS = ['A', 'B', 'C', 'D'];
+
+        // ============================================================================
+        // HÀM LỌC DỮ LIỆU & TÍNH TOÁN
+        // ============================================================================
+        function getBaseQuestions() {
+            if (state.exam === 'all') return QUESTIONS_DB;
+            const examNum = parseInt(state.exam);
+            return QUESTIONS_DB.filter(q => q.exam === examNum);
+        }
+
+        function getFilteredQuestions() {
+            let list = getBaseQuestions();
+
+            // Lọc theo từ khóa tìm kiếm
+            if (state.search.trim() !== '') {
+                const kw = state.search.toLowerCase().trim();
+                list = list.filter(q => 
+                    q.q.toLowerCase().includes(kw) || 
+                    q.options.some(opt => opt.toLowerCase().includes(kw)) ||
+                    `câu ${q.num}`.includes(kw)
+                );
+            }
+
+            // Lọc theo trạng thái làm bài
+            if (state.filter === 'unanswered') {
+                list = list.filter(q => state.userAnswers[q.id] === undefined);
+            } else if (state.filter === 'wrong') {
+                list = list.filter(q => state.userAnswers[q.id] !== undefined && state.userAnswers[q.id] !== q.ans);
+            } else if (state.filter === 'correct') {
+                list = list.filter(q => state.userAnswers[q.id] !== undefined && state.userAnswers[q.id] === q.ans);
+            }
+
+            return list;
+        }
+
+        // ============================================================================
+        // RENDER GIAO DIỆN
+        // ============================================================================
+        function switchMainTab(tabName) {
+            state.activeTab = tabName;
+            const quizView = document.getElementById('quizView');
+            const theoryView = document.getElementById('theoryView');
+            const quizControls = document.getElementById('quizHeaderControls');
+            const tabQuizBtn = document.getElementById('tabQuizBtn');
+            const tabTheoryBtn = document.getElementById('tabTheoryBtn');
+
+            if (tabName === 'quiz') {
+                quizView.classList.remove('hidden');
+                theoryView.classList.add('hidden');
+                quizControls.classList.remove('hidden');
+                tabQuizBtn.className = "px-3 py-1.5 rounded-lg font-semibold bg-amber-400 text-emerald-950 shadow-sm transition flex items-center gap-1.5";
+                tabTheoryBtn.className = "px-3 py-1.5 rounded-lg font-semibold text-emerald-100 hover:text-white transition flex items-center gap-1.5";
+                render();
+            } else {
+                quizView.classList.add('hidden');
+                theoryView.classList.remove('hidden');
+                quizControls.classList.add('hidden');
+                tabTheoryBtn.className = "px-3 py-1.5 rounded-lg font-semibold bg-amber-400 text-emerald-950 shadow-sm transition flex items-center gap-1.5";
+                tabQuizBtn.className = "px-3 py-1.5 rounded-lg font-semibold text-emerald-100 hover:text-white transition flex items-center gap-1.5";
+                renderTheory();
+            }
+        }
+
+        function renderTheory() {
+            const filtersContainer = document.getElementById('theoryTopicFilters');
+            const cardsContainer = document.getElementById('theoryCardsContainer');
+
+            // Render các nút lọc chuyên đề
+            const allTopics = [{ id: 'all', badge: 'Tất cả (7 chuyên đề)' }, ...THEORY_TOPICS];
+            filtersContainer.innerHTML = '';
+            allTopics.forEach(t => {
+                const btn = document.createElement('button');
+                const isActive = state.theoryTopic === t.id;
+                btn.className = isActive
+                    ? "px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-xs transition"
+                    : "px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition";
+                btn.textContent = t.id === 'all' ? t.badge : `${t.badge}: ${t.title.split('(')[0].trim()}`;
+                btn.addEventListener('click', () => {
+                    state.theoryTopic = t.id;
+                    renderTheory();
+                });
+                filtersContainer.appendChild(btn);
+            });
+
+            // Lọc danh sách chuyên đề theo bộ lọc & từ khóa tìm kiếm
+            const kw = state.theorySearch.toLowerCase().trim();
+            const filteredTopics = THEORY_TOPICS.filter(topic => {
+                if (state.theoryTopic !== 'all' && topic.id !== state.theoryTopic) return false;
+                if (!kw) return true;
+                const inTitle = topic.title.toLowerCase().includes(kw) || topic.summary.toLowerCase().includes(kw);
+                const inBlocks = topic.blocks.some(b => 
+                    b.heading.toLowerCase().includes(kw) ||
+                    (b.items && b.items.some(i => i.toLowerCase().includes(kw))) ||
+                    (b.table && (b.table.headers.some(h => h.toLowerCase().includes(kw)) || b.table.rows.some(r => r.some(c => c.toLowerCase().includes(kw)))))
+                );
+                return inTitle || inBlocks;
+            });
+
+            cardsContainer.innerHTML = '';
+            if (filteredTopics.length === 0) {
+                cardsContainer.innerHTML = `
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500">
+                        Không tìm thấy nội dung lý thuyết nào khớp với từ khóa "<strong>${state.theorySearch}</strong>".
+                    </div>`;
+                return;
+            }
+
+            const colorMap = {
+                emerald: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                sky: "bg-sky-100 text-sky-800 border-sky-200",
+                amber: "bg-amber-100 text-amber-800 border-amber-200",
+                purple: "bg-purple-100 text-purple-800 border-purple-200",
+                teal: "bg-teal-100 text-teal-800 border-teal-200",
+                indigo: "bg-indigo-100 text-indigo-800 border-indigo-200",
+                rose: "bg-rose-100 text-rose-800 border-rose-200"
+            };
+
+            filteredTopics.forEach(topic => {
+                const card = document.createElement('article');
+                card.className = "bg-white p-5 sm:p-7 rounded-2xl shadow-sm border border-slate-200 flex flex-col gap-5";
+
+                let blocksHtml = topic.blocks.map(block => {
+                    let tableHtml = '';
+                    if (block.table) {
+                        const ths = block.table.headers.map(h => `<th class="px-3.5 py-2.5 text-left font-bold text-slate-800 bg-slate-100 border-b border-slate-200">${h}</th>`).join('');
+                        const trs = block.table.rows.map(row => `
+                            <tr class="border-b border-slate-100 last:border-none hover:bg-slate-50/70">
+                                ${row.map(cell => `<td class="px-3.5 py-2.5 text-slate-700 align-top">${cell}</td>`).join('')}
+                            </tr>`).join('');
+                        tableHtml = `
+                            <div class="overflow-x-auto my-3 rounded-xl border border-slate-200">
+                                <table class="w-full text-xs sm:text-sm border-collapse">${`<thead><tr>${ths}</tr></thead><tbody>${trs}</tbody>`}</table>
+                            </div>`;
+                    }
+
+                    let listHtml = '';
+                    if (block.items && block.items.length > 0) {
+                        listHtml = `<ul class="space-y-2 text-sm text-slate-700 leading-relaxed list-disc pl-5 marker:text-emerald-600">
+                            ${block.items.map(item => `<li>${item}</li>`).join('')}
+                        </ul>`;
+                    }
+
+                    return `
+                        <div class="bg-slate-50/70 p-4 rounded-xl border border-slate-100">
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2.5">${block.heading}</h4>
+                            ${tableHtml}
+                            ${listHtml}
+                        </div>`;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+                        <div>
+                            <span class="inline-block text-xs font-bold px-3 py-1 rounded-full border ${colorMap[topic.color] || colorMap.emerald}">${topic.badge}</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-2">${topic.title}</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">${topic.summary}</p>
+                        </div>
+                        <button data-kw="${topic.practiceKeyword}" class="practice-topic-btn px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white border border-emerald-200 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 shrink-0">
+                            <span>Luyện câu hỏi chủ đề này</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                        </button>
+                    </div>
+                    <div class="space-y-4">
+                        ${blocksHtml}
+                    </div>
+                `;
+
+                // Nút chuyển nhanh sang tab trắc nghiệm và lọc câu hỏi liên quan
+                card.querySelector('.practice-topic-btn').addEventListener('click', (e) => {
+                    const keyword = e.currentTarget.getAttribute('data-kw');
+                    state.exam = 'all';
+                    state.filter = 'all';
+                    state.search = keyword;
+                    state.currentIndex = 0;
+                    state.showExplanation = false;
+
+                    document.getElementById('examSelect').value = 'all';
+                    document.getElementById('filterSelect').value = 'all';
+                    document.getElementById('searchInput').value = keyword;
+
+                    switchMainTab('quiz');
+                });
+
+                cardsContainer.appendChild(card);
+            });
+        }
+
+        function render() {
+            const baseList = getBaseQuestions();
+            const filteredList = getFilteredQuestions();
+
+            // Đảm bảo currentIndex hợp lệ
+            if (state.currentIndex >= filteredList.length) {
+                state.currentIndex = Math.max(0, filteredList.length - 1);
+            }
+
+            updateStats(baseList);
+            renderGrid(baseList, filteredList);
+            renderQuestion(filteredList);
+            updateModeUI();
+        }
+
+        function updateModeUI() {
+            const practiceBtn = document.getElementById('modePracticeBtn');
+            const examBtn = document.getElementById('modeExamBtn');
+            const submitExamBtn = document.getElementById('submitExamBtn');
+            const resultBanner = document.getElementById('examResultBanner');
+
+            if (state.mode === 'practice') {
+                practiceBtn.className = "px-3 py-1.5 rounded-lg font-medium bg-white text-emerald-800 shadow-sm transition";
+                examBtn.className = "px-3 py-1.5 rounded-lg font-medium text-emerald-100 hover:text-white transition";
+                submitExamBtn.classList.add('hidden');
+                resultBanner.classList.add('hidden');
+            } else {
+                examBtn.className = "px-3 py-1.5 rounded-lg font-medium bg-white text-emerald-800 shadow-sm transition";
+                practiceBtn.className = "px-3 py-1.5 rounded-lg font-medium text-emerald-100 hover:text-white transition";
+                if (!state.examSubmitted) {
+                    submitExamBtn.classList.remove('hidden');
+                    resultBanner.classList.add('hidden');
+                } else {
+                    submitExamBtn.classList.add('hidden');
+                    resultBanner.classList.remove('hidden');
+                }
+            }
+        }
+
+        function updateStats(baseList) {
+            let answered = 0, correct = 0, wrong = 0;
+            baseList.forEach(q => {
+                const ans = state.userAnswers[q.id];
+                if (ans !== undefined) {
+                    answered++;
+                    if (ans === q.ans) correct++;
+                    else wrong++;
+                }
+            });
+
+            const total = baseList.length;
+            const left = total - answered;
+            const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+            document.getElementById('progressText').textContent = `${answered} / ${total} câu`;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+            document.getElementById('statLeft').textContent = left;
+
+            // Ở chế độ thi thử chưa nộp bài thì ẩn số đúng/sai để giữ tính khách quan
+            if (state.mode === 'exam' && !state.examSubmitted) {
+                document.getElementById('statCorrect').textContent = '?';
+                document.getElementById('statWrong').textContent = '?';
+            } else {
+                document.getElementById('statCorrect').textContent = correct;
+                document.getElementById('statWrong').textContent = wrong;
+            }
+        }
+
+        function renderGrid(baseList, filteredList) {
+            const grid = document.getElementById('questionGrid');
+            grid.innerHTML = '';
+
+            const currentQ = filteredList[state.currentIndex];
+
+            baseList.forEach(q => {
+                const btn = document.createElement('button');
+                const userAns = state.userAnswers[q.id];
+                const isCurrent = currentQ && currentQ.id === q.id;
+                const showResult = (state.mode === 'practice' && userAns !== undefined) || (state.mode === 'exam' && state.examSubmitted);
+
+                let colorClass = "bg-slate-100 text-slate-700 hover:bg-slate-200 border-transparent";
+                if (userAns !== undefined) {
+                    if (showResult) {
+                        colorClass = userAns === q.ans 
+                            ? "bg-emerald-500 text-white border-emerald-600" 
+                            : "bg-rose-500 text-white border-rose-600";
+                    } else {
+                        colorClass = "bg-sky-500 text-white border-sky-600";
+                    }
+                }
+
+                if (isCurrent) {
+                    colorClass += " ring-2 ring-offset-1 ring-amber-400 font-bold scale-105";
+                }
+
+                btn.className = `h-9 rounded-lg text-xs font-medium border transition flex items-center justify-center ${colorClass}`;
+                btn.textContent = state.exam === 'all' ? `${q.exam}.${q.num}` : q.num;
+                btn.title = `Đề ${q.exam} - Câu ${q.num}`;
+
+                btn.addEventListener('click', () => {
+                    // Nếu đang lọc mà câu được bấm không nằm trong bộ lọc, tự động đưa bộ lọc về 'all'
+                    const idxInFiltered = filteredList.findIndex(item => item.id === q.id);
+                    if (idxInFiltered !== -1) {
+                        state.currentIndex = idxInFiltered;
+                    } else {
+                        state.filter = 'all';
+                        document.getElementById('filterSelect').value = 'all';
+                        const newFiltered = getFilteredQuestions();
+                        state.currentIndex = newFiltered.findIndex(item => item.id === q.id);
+                    }
+                    state.showExplanation = false;
+                    render();
+                });
+
+                grid.appendChild(btn);
+            });
+        }
+
+        function renderQuestion(filteredList) {
+            const qBadge = document.getElementById('qBadge');
+            const qStatusBadge = document.getElementById('qStatusBadge');
+            const qCounter = document.getElementById('qCounter');
+            const qText = document.getElementById('questionText');
+            const illBox = document.getElementById('illustrationBox');
+            const optionsContainer = document.getElementById('optionsContainer');
+            const explainBox = document.getElementById('explanationBox');
+            const explainText = document.getElementById('explanationText');
+            const toggleExplainBtn = document.getElementById('toggleExplainBtn');
+
+            if (filteredList.length === 0) {
+                qBadge.textContent = "Trống";
+                qStatusBadge.classList.add('hidden');
+                qCounter.textContent = "0 / 0";
+                qText.textContent = "Không tìm thấy câu hỏi nào phù hợp với bộ lọc hiện tại.";
+                illBox.classList.add('hidden');
+                optionsContainer.innerHTML = '';
+                explainBox.classList.add('hidden');
+                document.getElementById('prevBtn').disabled = true;
+                document.getElementById('nextBtn').disabled = true;
+                return;
+            }
+
+            const q = filteredList[state.currentIndex];
+            const userAns = state.userAnswers[q.id];
+            const isAnswered = userAns !== undefined;
+            const revealAnswer = (state.mode === 'practice' && isAnswered) || (state.mode === 'exam' && state.examSubmitted);
+
+            qBadge.textContent = `Đề ${q.exam} - Câu ${q.num}`;
+            qCounter.textContent = `Hiển thị ${state.currentIndex + 1} / ${filteredList.length}`;
+            qText.textContent = `Câu ${q.num}: ${q.q}`;
+
+            // Hiển thị trạng thái đúng/sai
+            if (revealAnswer) {
+                qStatusBadge.classList.remove('hidden');
+                if (userAns === undefined) {
+                    qStatusBadge.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600";
+                    qStatusBadge.textContent = "Chưa trả lời";
+                } else if (userAns === q.ans) {
+                    qStatusBadge.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800";
+                    qStatusBadge.textContent = "✓ Chính xác";
+                } else {
+                    qStatusBadge.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800";
+                    qStatusBadge.textContent = "✕ Chưa đúng";
+                }
+            } else {
+                qStatusBadge.classList.add('hidden');
+            }
+
+            // Hiển thị sơ đồ SVG nếu câu hỏi có minh họa
+            if (q.svg) {
+                illBox.innerHTML = q.svg + `<span class="text-[11px] text-slate-500 mt-1 italic">Sơ đồ minh họa cấu trúc chuẩn theo giáo trình Sinh học</span>`;
+                illBox.classList.remove('hidden');
+            } else {
+                illBox.innerHTML = '';
+                illBox.classList.add('hidden');
+            }
+
+            // Render các đáp án A, B, C, D
+            optionsContainer.innerHTML = '';
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                let containerStyle = "bg-white border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 text-slate-800";
+                let badgeStyle = "bg-slate-100 text-slate-700 border-slate-200";
+                let rightIcon = "";
+
+                if (revealAnswer) {
+                    if (idx === q.ans) {
+                        containerStyle = "bg-emerald-50 border-emerald-500 text-emerald-950 font-medium shadow-xs";
+                        badgeStyle = "bg-emerald-600 text-white border-emerald-600";
+                        rightIcon = `<span class="text-emerald-600 font-bold text-sm ml-auto pl-2">✓ Đúng</span>`;
+                    } else if (idx === userAns && userAns !== q.ans) {
+                        containerStyle = "bg-rose-50 border-rose-500 text-rose-950";
+                        badgeStyle = "bg-rose-600 text-white border-rose-600";
+                        rightIcon = `<span class="text-rose-600 font-bold text-sm ml-auto pl-2">✕ Bạn chọn</span>`;
+                    } else {
+                        containerStyle = "bg-slate-50/70 border-slate-200 text-slate-500 opacity-75";
+                    }
+                } else if (userAns === idx) {
+                    // Chế độ thi thử đã chọn nhưng chưa nộp
+                    containerStyle = "bg-sky-50 border-sky-500 text-sky-950 font-medium";
+                    badgeStyle = "bg-sky-600 text-white border-sky-600";
+                }
+
+                btn.className = `option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border-2 flex items-start gap-3 ${containerStyle}`;
+                if (state.mode === 'exam' && state.examSubmitted) {
+                    btn.disabled = true;
+                }
+
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${badgeStyle}">
+                        ${LETTERS[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base leading-snug flex-1">${optText}</span>
+                    ${rightIcon}
+                `;
+
+                btn.addEventListener('click', () => {
+                    if (state.mode === 'exam' && state.examSubmitted) return;
+                    state.userAnswers[q.id] = idx;
+                    if (state.mode === 'practice') {
+                        state.showExplanation = true;
+                    }
+                    render();
+                });
+
+                optionsContainer.appendChild(btn);
+            });
+
+            // Xử lý hộp giải thích chi tiết
+            const shouldShowExplain = revealAnswer || state.showExplanation;
+            if (shouldShowExplain) {
+                explainBox.classList.remove('hidden');
+                explainText.innerHTML = `<strong class="text-emerald-800">Đáp án ${LETTERS[q.ans]}:</strong> ${q.exp}`;
+                toggleExplainBtn.textContent = "Ẩn giải thích";
+            } else {
+                explainBox.classList.add('hidden');
+                toggleExplainBtn.textContent = "Xem giải thích";
+            }
+
+            // Ẩn nút xem giải thích trong lúc đang thi thử chưa nộp bài
+            if (state.mode === 'exam' && !state.examSubmitted) {
+                toggleExplainBtn.classList.add('hidden');
+            } else {
+                toggleExplainBtn.classList.remove('hidden');
+            }
+
+            // Nút điều hướng Trước / Sau
+            document.getElementById('prevBtn').disabled = state.currentIndex <= 0;
+            document.getElementById('nextBtn').disabled = state.currentIndex >= filteredList.length - 1;
+        }
+
+        // ============================================================================
+        // MODAL THÔNG BÁO TÙY CHỈNH (KHÔNG DÙNG ALERT/CONFIRM)
+        // ============================================================================
+        function showModal(title, message, onConfirm, showCancel = true) {
+            const modal = document.getElementById('customModal');
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            const cancelBtn = document.getElementById('modalCancelBtn');
+            const confirmBtn = document.getElementById('modalConfirmBtn');
+
+            cancelBtn.style.display = showCancel ? 'inline-block' : 'none';
+            modal.classList.remove('hidden');
+
+            const cleanup = () => {
+                modal.classList.add('hidden');
+                confirmBtn.onclick = null;
+                cancelBtn.onclick = null;
+            };
+
+            cancelBtn.onclick = cleanup;
+            confirmBtn.onclick = () => {
+                cleanup();
+                if (onConfirm) onConfirm();
+            };
+        }
+
+        // ============================================================================
+        // GẮN SỰ KIỆN ĐIỀU KHIỂN
+        // ============================================================================
+        document.getElementById('tabQuizBtn').addEventListener('click', () => switchMainTab('quiz'));
+        document.getElementById('tabTheoryBtn').addEventListener('click', () => switchMainTab('theory'));
+
+        document.getElementById('theorySearchInput').addEventListener('input', (e) => {
+            state.theorySearch = e.target.value;
+            renderTheory();
+        });
+
+        document.getElementById('examSelect').addEventListener('change', (e) => {
+            state.exam = e.target.value;
+            state.currentIndex = 0;
+            state.showExplanation = false;
+            render();
+        });
+
+        document.getElementById('modePracticeBtn').addEventListener('click', () => {
+            state.mode = 'practice';
+            render();
+        });
+
+        document.getElementById('modeExamBtn').addEventListener('click', () => {
+            state.mode = 'exam';
+            state.showExplanation = false;
+            render();
+        });
+
+        document.getElementById('filterSelect').addEventListener('change', (e) => {
+            state.filter = e.target.value;
+            state.currentIndex = 0;
+            state.showExplanation = false;
+            render();
+        });
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            state.search = e.target.value;
+            state.currentIndex = 0;
+            render();
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (state.currentIndex > 0) {
+                state.currentIndex--;
+                state.showExplanation = false;
+                render();
+            }
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            const list = getFilteredQuestions();
+            if (state.currentIndex < list.length - 1) {
+                state.currentIndex++;
+                state.showExplanation = false;
+                render();
+            }
+        });
+
+        document.getElementById('toggleExplainBtn').addEventListener('click', () => {
+            state.showExplanation = !state.showExplanation;
+            render();
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            showModal(
+                "Làm lại bài từ đầu?",
+                "Toàn bộ đáp án bạn đã chọn sẽ được xóa để bạn luyện tập lại từ đầu.",
+                () => {
+                    state.userAnswers = {};
+                    state.examSubmitted = false;
+                    state.currentIndex = 0;
+                    state.showExplanation = false;
+                    state.filter = 'all';
+                    document.getElementById('filterSelect').value = 'all';
+                    render();
+                }
+            );
+        });
+
+        document.getElementById('submitExamBtn').addEventListener('click', () => {
+            const baseList = getBaseQuestions();
+            const answeredCount = baseList.filter(q => state.userAnswers[q.id] !== undefined).length;
+            const unansCount = baseList.length - answeredCount;
+
+            const msg = unansCount > 0 
+                ? `Bạn còn ${unansCount} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài để chấm điểm không?`
+                : `Bạn đã hoàn thành tất cả ${baseList.length} câu hỏi. Xác nhận nộp bài ngay?`;
+
+            showModal("Nộp bài thi thử", msg, () => {
+                state.examSubmitted = true;
+                let correct = 0;
+                baseList.forEach(q => {
+                    if (state.userAnswers[q.id] === q.ans) correct++;
+                });
+
+                const score10 = ((correct / baseList.length) * 10).toFixed(2);
+                const pct = Math.round((correct / baseList.length) * 100);
+
+                document.getElementById('scoreText').textContent = `Điểm số: ${score10} / 10`;
+                document.getElementById('scoreDetailText').textContent = `Trả lời đúng ${correct} / ${baseList.length} câu (${pct}%)`;
+                render();
+            });
+        });
+
+        document.getElementById('reviewWrongBtn').addEventListener('click', () => {
+            state.filter = 'wrong';
+            document.getElementById('filterSelect').value = 'wrong';
+            state.currentIndex = 0;
+            render();
+        });
+
+        // Hỗ trợ phím tắt mũi tên trái/phải trên bàn phím
+        document.addEventListener('keydown', (e) => {
+            if (state.activeTab !== 'quiz') return;
+            if (document.activeElement.tagName === 'INPUT') return;
+            if (e.key === 'ArrowLeft') document.getElementById('prevBtn').click();
+            if (e.key === 'ArrowRight') document.getElementById('nextBtn').click();
+        });
+
+        // Khởi chạy ban đầu
+        window.onload = () => {
+            render();
+        };
+    </script>
+</body>
+</html>
